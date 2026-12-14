@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The fab map is moving</title>
+<meta name="claude:search" content="A narrated 3D globe film about where the world's semiconductor fabs are, what materials and tools flow into them, and how new US fabs come online from 2026 to 2032, including Terafab in Texas, new GlobalFoundries fabs in New York and Intel's Ohio site. Play or scrub the timeline as the year counter runs, then read a construction schedule chart. Dark night-globe styling with glowing pillars and supply arcs.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070b;--ink:#eef1f5;--mute:#8c95a3;--line:#1d2430;--red:#ff3d4d;--blue:#8cc8ff;--min:#ffb07a;--mat:#e8e3d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;color:var(--ink);background:#121824;border:1px solid #2a3343;border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+@font-face{font-family:Archivo;font-weight:400;font-display:block;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Archivo;font-weight:600;font-display:block;src:url(fonts/archivo-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Archivo;font-weight:800;font-display:block;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2')}
+html.rm,html.rm body{margin:0;overflow:hidden;background:#05070b}html.rm *{transition:none!important}html.rm #stage{position:fixed;inset:0;height:100vh;min-height:0;z-index:50}html.rm #cap{left:40px;bottom:44px;max-width:640px}html.rm #hud{right:28px}#tfimg{position:absolute;left:40px;top:96px;width:min(46%,780px);margin:0;z-index:4;opacity:0;pointer-events:none;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.12)}#tfimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transform-origin:60% 55%}#tfimg figcaption{position:absolute;left:10px;bottom:8px;font-size:12px;color:#eef1f5;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:3px}@media (max-width:700px){#tfimg{display:none}}
+#chap{display:none}html.rm #chap{display:block;position:absolute;left:0;right:330px;top:40%;text-align:center;pointer-events:none;z-index:5;opacity:0}#chap small{display:block;font-size:15px;letter-spacing:.35em;color:var(--red);font-weight:800;margin-bottom:6px}#chap b{font-size:76px;font-weight:800;letter-spacing:-.02em;text-shadow:0 4px 40px #000,0 0 12px #000}html.rm #ctl,html.rm #go,html.rm #poster,html.rm #pop{display:none!important}
+#stage{position:relative;height:min(92vh,820px);min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 60% 45%,#0d1524 0%,#05070b 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;transform:translate(10px,-50%);font-size:12.5px;line-height:1.2;white-space:nowrap;text-shadow:0 0 4px #000,0 0 8px #000;transition:opacity .3s}
+.lb b{display:block;font-size:13.5px;font-weight:600}.lb i{font-style:normal;color:var(--mute)}
+.lb.src b{color:var(--min)}.lb.new b{color:var(--red)}
+#top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:16px;pointer-events:none}
+#top .by{margin:8px 0 0;font-size:13.5px;color:var(--mute);letter-spacing:.01em}
+#top h1{font-size:clamp(22px,3vw,34px);max-width:18ch}
+#yr{font-size:clamp(44px,8vw,96px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums;opacity:.95}
+#yr small{display:block;font-size:13px;font-weight:400;color:var(--mute);text-align:end}
+#cap{position:absolute;left:20px;bottom:86px;max-width:min(560px,calc(100% - 40px));background:rgba(5,7,11,.72);backdrop-filter:blur(6px);border-left:3px solid var(--red);padding:12px 16px;border-radius:4px}
+#cap h2{font-size:clamp(20px,2.6vw,28px);margin-bottom:6px}#cap p{margin:0;color:#cfd5de;font-size:15.5px}
+#ctl{position:absolute;left:0;right:0;bottom:0;padding:12px 20px;display:flex;gap:12px;align-items:center;background:linear-gradient(transparent,rgba(5,7,11,.95) 40%)}
+#scrub{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
+#scrub .tr{position:absolute;left:0;right:0;top:20px;height:4px;background:#263042;border-radius:2px}
+#scrub .pg{position:absolute;left:0;top:20px;height:4px;background:var(--red);border-radius:2px}
+#scrub .ch{position:absolute;top:8px;font-size:11.5px;color:var(--mute);transform:translateX(2px);white-space:nowrap;border-left:1px solid #3a4558;padding-left:4px;height:12px;line-height:1}
+@media(max-width:700px){#scrub .ch{display:none}#cap{bottom:76px}}
+#poster{position:absolute;inset:0;z-index:2;background:#03060d;display:grid;place-items:center;transition:opacity .8s}#poster img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;box-shadow:0 0 80px rgba(0,0,0,.6)}#poster.off{opacity:0;pointer-events:none}
+#go{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%);z-index:3;font-size:18px;font-weight:600;min-height:56px;padding:0 26px;background:var(--red);border:0;border-radius:999px;box-shadow:0 0 40px rgba(255,61,77,.45)}
+#hud{position:absolute;top:128px;right:20px;width:300px;background:rgba(5,7,11,.74);backdrop-filter:blur(6px);border:1px solid #1d2430;border-radius:8px;padding:14px 16px;transition:opacity .4s}
+#hud .hi{margin:0 0 8px;position:relative}#hud .hi img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}#hud .hi figcaption{position:absolute;left:6px;bottom:5px;font-size:10.5px;color:#dfe3e8;background:rgba(0,0,0,.55);padding:1px 5px;border-radius:3px}@media(max-width:760px){#hud .hi{display:none}}
+#hud .hh{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+#hud .st{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;margin:8px 0}#hud .st span{flex:1 1 9em}
+#hud .st b{font-size:30px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}#hud .st b.r{color:var(--red)}#hud .st b.u{color:var(--blue)}
+#hud .st span{font-size:13px;color:#c6ccd5;line-height:1.3}
+#hud .mb{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+#hud .mb i{display:block;height:9px;border-radius:2px;background:var(--blue)}#hud .mb i.r{background:var(--red)}
+.mbl{font-size:12px;margin:7px 0 6px}.mbl>span{display:block;color:#c6ccd5;margin-bottom:3px}.mbl>div{display:grid;grid-template-columns:minmax(0,1fr) 3.8em;gap:8px;align-items:center}.mbl i{display:block;height:9px;border-radius:2px;background:var(--blue)}.mbl i.r{background:var(--red)}.mbl i.wh{background:var(--ink)}.mbl em{font-style:normal;text-align:end;font-weight:600}#hud .mb i.wh{background:var(--ink)}
+#hud .mb em{font-style:normal;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+#hud .ls{font-size:12.5px;color:#c6ccd5;margin-top:6px}#hud .ls b{color:#fff}
+#hud svg{display:block;width:100%;height:auto;margin-top:4px}
+@media(max-width:760px){#hud{top:auto;bottom:calc(100% - 118px);right:10px;left:auto;width:min(230px,52%);padding:8px 10px}#hud .st{margin:4px 0}#hud .st b{font-size:20px}#hud .st span{font-size:11px}#hud .mb,.mbl,#hud svg,#hud .ls,#hud .x{display:none}}
+#pop{position:absolute;right:20px;top:128px;width:min(300px,calc(100% - 40px));max-height:calc(100% - 220px);overflow:auto;background:rgba(8,11,17,.94);border:1px solid #2a3343;border-left:3px solid var(--red);border-radius:8px;padding:16px 18px;z-index:4}
+#pop .pim{margin:-16px -18px 12px;position:relative}#pop .pim img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px 8px 0 0}#pop .pim figcaption{position:absolute;left:8px;bottom:6px;font-size:11px;color:#dfe3e8;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:3px}
+#pop h3{margin:0 30px 2px 0;font-size:20px;line-height:1.2}#pop .cp{color:var(--mute);font-size:13.5px;margin:0 0 10px}#pop .stt{font-size:15px;margin:0 0 10px}#pop .stt b{color:var(--red)}
+#pop a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin:4px 8px 0 0;border-radius:6px;background:#1a2230;color:#fff;text-decoration:none;font-size:14.5px}#pop a.pr{background:var(--red)}
+#px{position:absolute;top:6px;right:6px;min-height:40px;width:40px;padding:0;background:none;border:0;font-size:24px;color:var(--mute)}
+.lb.new,.lb{cursor:pointer}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+</style>
+<div id="ytw" hidden style="max-width:1100px;margin:24px auto;padding:0 16px"><p style="margin:0 0 8px;color:#8c95a3;font-size:14px">Watch the narrated film</p><div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000"><iframe id="ytf" title="The chip map is moving west (film)" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p style="margin:10px 0 0;color:#8c95a3;font-size:14px">Or explore it interactively below.</p></div>
+<script>/* Paste your YouTube video ID between the quotes to show the film at the top of the page. */const YT_ID='JDyfvLV6W2g';if(YT_ID&&location.hash!=='#render'){document.getElementById('ytf').src='https://www.youtube-nocookie.com/embed/'+YT_ID;document.getElementById('ytw').hidden=false}</script>
+<section id="stage" aria-label="3D globe film">
+<canvas id="gl"></canvas><div id="labels"></div>
+<div id="top"><div><h1>The chip map is moving west. The chokepoints aren’t.</h1><p class="by">Produced by Bryan Cook</p></div><div id="yr">2026<small>today</small></div></div>
+<div id="poster" aria-hidden="true"><img src="img/titlecard.jpg" alt=""></div>
+<button id="go" aria-label="Play the film with narration">▶ Play the film · 7 min, narrated</button>
+<div id="hud" aria-live="off"></div><figure id="tfimg" aria-hidden="true"><img alt="" src="img/terafab_spacex.jpg"><figcaption>Terafab, Grimes County, Texas · rendering: SpaceX</figcaption></figure><div id="chap" aria-hidden="true"><small></small><b></b></div>
+<div id="pop" hidden><button id="px" aria-label="Close">×</button><div id="pc"></div></div>
+<div id="cap"><h2>Where chips are made</h2><p>Loading the globe…</p></div>
+<div id="ctl"><button id="play" aria-label="Pause">❚❚</button><div id="scrub" role="slider" aria-label="Film position" tabindex="0"><div class="tr"></div><div class="pg"></div></div><button id="nar" aria-pressed="false">Voice off</button></div>
+</section>
+
+<style>
+.kp{padding-block:36px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.kp b{display:block;font-size:38px;line-height:1;font-weight:800}.kp b.r{color:var(--red)}.kp span{color:var(--mute);font-size:14.5px}
+</style>
+<section class="w kp">
+<div><b>~70%</b><span>of 300mm wafer capacity in China, Korea and Taiwan (SEMI projection for 2026)</span></div>
+<div><b>~9%</b><span>in the Americas</span></div>
+<div><b class="r">1,000,000</b><span>wafer starts a month: Terafab’s reported long-term goal, more than all Americas 300mm capacity today</span></div>
+<div><b>$149B</b><span>record 300mm fab equipment spend forecast for 2026</span></div>
+</section>
+
+<style>
+.sch{padding-block:40px}
+.sch h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}.sch>p{color:#c6ccd5;max-width:68ch}
+.yrs,.gr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+.yrs{margin-top:20px;font-size:12.5px;color:var(--mute)}.yrs .ax{position:relative;height:18px}.yrs .ax span{position:absolute;transform:translateX(-50%)}
+.gr{padding:5px 0;border-top:1px solid var(--line)}
+.gr .n{font-size:15px;line-height:1.2}.gr .n i{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.gr .tk{position:relative;height:22px}
+.gr .bd{position:absolute;top:5px;height:12px;border-radius:2px;background:repeating-linear-gradient(135deg,#3a4558 0 4px,#252d3b 4px 8px)}
+.gr .op{position:absolute;top:2px;height:18px;width:18px;margin-left:-9px;border-radius:50%;background:var(--ink);box-shadow:0 0 10px var(--ink)}
+.gr .op.f{background:var(--red);box-shadow:0 0 10px var(--red)}
+.gr .tbd{position:absolute;top:3px;font-size:12.5px;color:var(--mute)}
+.gr .now{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--blue)}
+.leg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:10px}
+.leg span::before{content:"";display:inline-block;width:20px;height:10px;margin-right:6px;vertical-align:0;border-radius:2px}
+.leg .a::before{background:repeating-linear-gradient(135deg,#3a4558 0 4px,#252d3b 4px 8px)}.leg .b::before{background:var(--ink);border-radius:50%;width:10px}.leg .c::before{background:var(--red);border-radius:50%;width:10px}
+</style>
+<section class="w sch">
+<h2>The 4D schedule: the next six years of US fabs, most of them finishing 2027–2031</h2>
+<p>Construction (hatched) to first production (dot) for each named US fab project. White dots are dates the companies have confirmed or started. Red dots are targets. The blue line is today.</p>
+<div class="leg"><span class="a">Construction</span><span class="b">Production (done or confirmed)</span><span class="c">Production target</span></div>
+<div class="yrs"><div></div><div class="ax" id="ax"></div></div>
+<div id="gantt"></div>
+</section>
+
+<style>
+.credit{color:var(--ink);font-size:15px;font-weight:600;margin:0 0 8px}
+.src{padding-block:24px 60px;color:var(--mute);font-size:14px}.src a{color:#c6ccd5}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:600}
+</style>
+<style>
+.dash{padding-block:48px 16px}.dash h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}.dash>p{color:#c6ccd5;max-width:72ch}
+.ctl2{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:18px 0 8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.ctl2 b#dy{font-size:40px;line-height:1;font-weight:800;min-width:3.2ch;font-variant-numeric:tabular-nums}
+.ctl2 input[type=range]{flex:1 1 260px;accent-color:var(--red);height:44px}
+.tg{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}.tg input{width:22px;height:22px;accent-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:18px}
+.card{background:#0c111a;border:1px solid var(--line);border-radius:8px;padding:18px}
+.card h3{margin:0 0 4px;font-size:19px}.card .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.read{display:flex;flex-wrap:wrap;gap:8px 26px;margin:10px 0 0}.read div{display:flex;flex-direction:column}.read b{font-size:26px;line-height:1.1}.read span{font-size:13px;color:var(--mute)}
+.read b.r{color:var(--red)}
+svg.ch{display:block;width:100%;height:300px}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:14.5px;margin:7px 0}
+.hb .t{height:16px;background:#1a2230;border-radius:3px;position:relative}.hb .f{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--blue)}
+.hb .f.r{background:var(--red)}.hb .f.w{background:var(--ink)}.hb .v{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.fl{font-size:14px;color:#c6ccd5;margin-top:10px;min-height:3em}.fl b{color:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="w dash" id="capacity">
+<h2>Capacity vs. need: the wafer gap opens as the fabs switch on</h2>
+<p>Drag the year to switch fabs on. The wafer chart uses reported supply through 2028 and demand derived from UBS growth forecasts. Dashed lines after 2028 are my extrapolation. The Terafab ramp is illustrative, because no schedule exists for reaching its 1M-a-month goal.</p>
+<div class="ctl2"><b id="dy">2027</b><input id="ys" type="range" min="2025" max="2032" step="1" value="2027" aria-label="Year"><label class="tg"><input type="checkbox" id="tf" checked>Add Terafab ramp to its 1M-a-month goal</label></div>
+<div class="card" style="margin-bottom:18px"><h3>Global 300mm production capacity, as fabs come online</h3><p class="sub">Installed capacity, million wafers per month. Click a bar to jump to that year.</p><svg class="ch" id="gcap" style="height:340px" role="img" aria-label="Bar chart of global 300mm capacity by year"></svg><div class="fl" id="gfl"></div><p class="note">SEMI: capacity +7% in 2026, then about +8% a year through 2029, anchored to its 11.1M-a-month 2028 figure. 2030–32 assumes +7% a year (my extrapolation). The red segment is the illustrative Terafab ramp. The fab lists are named projects from this page; SEMI counts 13 new 300mm fabs or lines starting in 2026 and 23 in 2027.</p></div>
+<div class="grid2">
+<div class="card"><h3>300mm wafers: supply vs. need</h3><p class="sub">Million wafers per month, worldwide</p><svg class="ch" id="wc"></svg>
+<div class="read"><div><b id="r1">–</b><span>supply</span></div><div><b id="r2">–</b><span>need</span></div><div><b id="r3" class="r">–</b><span>shortfall</span></div><div><b id="r4">–</b><span>utilization</span></div></div></div>
+<div class="card"><h3>New US fabs producing</h3><p class="sub">Count of named US fab projects in production, by year</p><svg class="ch" id="fc"></svg><div class="fl" id="fl"></div></div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="card"><h3>Where today’s capacity sits</h3><p class="sub">Share of world 300mm fab capacity (SEMI projection for 2026)</p><div id="rg"></div><p class="note">Terafab’s 1M-a-month goal is about 10% of the 2026 world total, more than the whole Americas share.</p></div>
+<div class="card"><h3>Single-source risk in the inputs</h3><p class="sub">Share of world supply from one country or company</p><div id="cc"></div></div>
+<div class="card"><h3>EUV scanners: the tool queue</h3><p class="sub">ASML low-NA EUV shipments per year</p><div id="eu"></div><p class="note">2027 assumes the planned +30%; 2028 assumes the +30% ASML is studying. Every new leading-edge fab draws from this one pool.</p></div>
+<div class="card"><h3>People: US chip workforce, 2030</h3><p class="sub">New full-time jobs needed vs. workers the pipeline supplies</p><div id="pp"></div></div>
+<div class="card"><h3>Packaging: growth from 2026 to 2027</h3><p class="sub">Capacity growth vs. demand growth</p><div id="pk"></div><p class="note">Every HBM stack needs an advanced-packaging slot, so the gap shows up as memory waiting on packaging.</p></div>
+<div class="card"><h3>Helium: the 2026 supply shock</h3><p class="sub">Share of supply exposed to Qatar</p><div id="he"></div></div>
+</div>
+</section>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const Y=[2025,2026,2027,2028,2029,2030,2031,2032];
+// supply: The Elec 10.69 (2025), 11.0 (2026), ~11.73 (2028); 2027 interpolated; after 2028 +3%/yr (assumption)
+const sup={2025:10.69,2026:11.0,2027:11.36,2028:11.73};for(let y=2029;y<=2032;y++)sup[y]=sup[y-1]*1.03;
+// need: UBS +11%,+14%,+13% for 2026-28, anchored so 2028 = 99% utilization (UBS); after 2028 +10%/yr (assumption)
+const d28=.99*sup[2028];const need={2028:d28};need[2027]=d28/1.13;need[2026]=need[2027]/1.14;need[2025]=need[2026]/1.11;for(let y=2029;y<=2032;y++)need[y]=need[y-1]*1.10;
+const TF={2025:0,2026:0,2027:0,2028:.01,2029:.1,2030:.35,2031:.65,2032:1};
+const FABS=[["TSMC Arizona Fab 1",2024.9],["Intel Fab 52",2025.8],["TSMC Arizona Fab 2",2027.6],["Samsung Taylor Fab 1",2027.2],["Micron Boise ID1",2027.6],["Intel Fab 62",2028.2],["TI Sherman SM1",2025.95],["TI Lehi LFAB2",2026.9],["SK hynix Indiana (packaging)",2029.6],["Terafab (first chips)",2028.9],["GlobalFoundries Malta Fab 1",2029.5],["Micron Boise ID2",2029.5],["TSMC Arizona Fab 3",2029.9],["Samsung Taylor Fab 2",2030.3],["Intel Ohio Mod 1",2030.6],["Micron Clay NY Fab 1",2030.9],["Intel Ohio Mod 2",2032.3]];
+const ys=document.getElementById('ys'),tf=document.getElementById('tf');
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function wafer(yr){const svg=document.getElementById('wc');const W=svg.clientWidth||520,H=300,L=44,R=12,T=14,B=30;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
+ const tfo=tf.checked;const nd=y=>need[y]+(tfo?TF[y]:0);const mx=Math.ceil(Math.max(...Y.map(nd),...Y.map(y=>sup[y]))+1),mn=7;
+ const x=y=>L+(y-2025)/7*(W-L-R),yy=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+ for(let v=Math.ceil(mn);v<=mx;v+=2){svg.append(el('line',{x1:L,x2:W-R,y1:yy(v),y2:yy(v),stroke:'#1d2430'}));const t=el('text',{x:L-8,y:yy(v)+4,fill:'#8c95a3','font-size':12,'text-anchor':'end'});t.textContent=v+'M';svg.append(t)}
+ Y.forEach(y=>{if(y%1==0){const t=el('text',{x:x(y),y:H-8,fill:'#8c95a3','font-size':12,'text-anchor':'middle'});t.textContent="'"+String(y).slice(2);svg.append(t)}});
+ // gap shading
+ let p='';Y.forEach((y,i)=>{p+=(i?'L':'M')+x(y)+','+yy(Math.max(nd(y),sup[y]))});[...Y].reverse().forEach(y=>{p+='L'+x(y)+','+yy(sup[y])});svg.append(el('path',{d:p+'Z',fill:'rgba(255,61,77,.18)'}));
+ const line=(f,ys0,col,dash,w)=>{svg.append(el('path',{d:ys0.map((y,i)=>(i?'L':'M')+x(y)+','+yy(f(y))).join(''),fill:'none',stroke:col,'stroke-width':w||2.5,'stroke-dasharray':dash||''}))};
+ const A=Y.filter(y=>y<=2028),Bq=Y.filter(y=>y>=2028);
+ line(y=>sup[y],A,'#8cc8ff');line(y=>sup[y],Bq,'#8cc8ff','6 5');line(y=>need[y],A,'#eef1f5');line(y=>need[y],Bq,'#eef1f5','6 5');
+ if(tfo)line(nd,Y.filter(y=>y>=2028),'#ff3d4d','',3);
+ const lab=(tx,v,col)=>{const t=el('text',{x:W-R-4,y:yy(v)-7,fill:col,'font-size':12.5,'text-anchor':'end','font-weight':600});t.textContent=tx;svg.append(t)};
+ lab('Supply',sup[2032],'#8cc8ff');lab('Need',need[2032],'#eef1f5');if(tfo)lab('Need + Terafab',nd(2032)+.05,'#ff3d4d');
+ svg.append(el('line',{x1:x(yr),x2:x(yr),y1:T,y2:H-B,stroke:'#ff3d4d','stroke-width':1.5,'stroke-dasharray':'3 3'}));
+ svg.append(el('circle',{cx:x(yr),cy:yy(nd(yr)),r:5,fill:'#fff'}));svg.append(el('circle',{cx:x(yr),cy:yy(sup[yr]),r:5,fill:'#8cc8ff'}));
+ const s=sup[yr],n=nd(yr);document.getElementById('r1').textContent=s.toFixed(1)+'M';document.getElementById('r2').textContent=n.toFixed(1)+'M';
+ document.getElementById('r3').textContent=n>s?(n-s).toFixed(2)+'M':'none';document.getElementById('r4').textContent=Math.round(n/s*100)+'%'}
+function fabs(yr){const svg=document.getElementById('fc');const W=svg.clientWidth||520,H=300,L=30,R=10,T=14,B=30;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
+ const cnt=y=>FABS.filter(f=>Math.floor(f[1])<=y).length,mx=18,bw=(W-L-R)/8;const yy=v=>T+(1-v/mx)*(H-T-B);
+ [0,5,10,15].forEach(v=>{svg.append(el('line',{x1:L,x2:W-R,y1:yy(v),y2:yy(v),stroke:'#1d2430'}));const t=el('text',{x:L-6,y:yy(v)+4,fill:'#8c95a3','font-size':12,'text-anchor':'end'});t.textContent=v;svg.append(t)});
+ Y.forEach((y,i)=>{const c=cnt(y),h=yy(0)-yy(c);svg.append(el('rect',{x:L+i*bw+bw*.15,y:yy(c),width:bw*.7,height:Math.max(0,h),rx:3,fill:y==yr?'#ff3d4d':y<yr?'#eef1f5':'#2a3343'}));
+  const t=el('text',{x:L+i*bw+bw/2,y:H-8,fill:'#8c95a3','font-size':12,'text-anchor':'middle'});t.textContent="'"+String(y).slice(2);svg.append(t);
+  const v=el('text',{x:L+i*bw+bw/2,y:yy(c)-6,fill:y==yr?'#ff3d4d':'#c6ccd5','font-size':12.5,'text-anchor':'middle','font-weight':600});v.textContent=c;svg.append(v)});
+ const nw=FABS.filter(f=>Math.floor(f[1])==yr).map(f=>f[0]);document.getElementById('fl').innerHTML=nw.length?'<b>Switching on in '+yr+':</b> '+nw.join(' · '):'<b>'+yr+':</b> no new US fabs scheduled to start production.'}
+const hb=(id,rows,max)=>{document.getElementById(id).innerHTML=rows.map(([n,v,c,s])=>`<div class="hb"><span>${n}</span><div class="t"><div class="f ${c||''}" style="width:${Math.min(100,v/max*100)}%"></div></div><span class="v">${s}</span></div>`).join('')};
+hb('rg',[["China",25,'','25%'],["South Korea",23,'','23%'],["Taiwan",21,'','21%'],["Japan",12,'','12%'],["Americas",9,'wh','9%'],["Europe & Mideast",7,'','7%'],["Southeast Asia",4,'','4%'],["Terafab goal alone",10.4,'r','~10%']],25);
+hb('cc',[["EUV scanners · ASML",100,'r','100%'],["Refined gallium · China",99,'r','99%'],["EUV photoresist · Japan",90,'r','~90%'],["300mm wafers · Shin-Etsu + SUMCO",51,'','~51%'],["Helium · Qatar",30,'','~30%']],100);
+hb('eu',[["2026",65,'','~65'],["2027 (+30% plan)",85,'','~85'],["2028 (+30% study)",110,'r','~110']],110);
+hb('pp',[["New jobs needed",189,'wh','189k'],["Pipeline supplies",62,'','62k'],["Gap",127,'r','127k'],["Terafab at goal",50,'r','50k+']],189);
+hb('pk',[["CoWoS/SoIC capacity",22.5,'','+20–25%'],["HBM demand",65,'r','+65%']],65);
+hb('he',[["World helium · Qatar",30,'','~30%'],["South Korea’s helium · Qatar",67,'r','65–70%']],100);
+
+const CAPG={2024:11.1/Math.pow(1.07,4)};CAPG[2025]=CAPG[2024]*1.07;CAPG[2026]=CAPG[2025]*1.07;CAPG[2027]=CAPG[2026]*1.08;CAPG[2028]=CAPG[2027]*1.08;for(let q=2029;q<=2032;q++)CAPG[q]=CAPG[q-1]*(q==2029?1.08:1.07);
+const GF=[["TSMC Fab 20 Baoshan",2025.9],["TSMC Fab 22 Kaohsiung",2025.9],["Samsung Pyeongtaek P4",2026.6],["SK hynix Yongin Y1",2027.1],["ESMC Dresden",2027.9],["Rapidus Chitose",2027.9],["Samsung Pyeongtaek P5",2028.3],["TSMC Fab 25 Taichung",2028.6],["Micron Hiroshima expansion",2028.6],["TSMC JASM Fab 2",2028.9],["SK hynix Yongin Y2",2029.5],["Samsung Yongin Fab 1",2029.8]];
+function gcap(yr){const svg=document.getElementById('gcap');const W=svg.clientWidth||900,H=340,L=46,R=12,T=26,B=34;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML='';
+ const tfo=tf.checked,tfv=q=>tfo?(TF[q]||0):0,mx=Math.ceil(CAPG[2032]+tfv(2032)+1),yy=v=>T+(1-v/mx)*(H-T-B),bw=(W-L-R)/8;
+ for(let v=0;v<=mx;v+=4){svg.append(el('line',{x1:L,x2:W-R,y1:yy(v),y2:yy(v),stroke:'#1d2430'}));const tx=el('text',{x:L-8,y:yy(v)+4,fill:'#8c95a3','font-size':12,'text-anchor':'end'});tx.textContent=v+'M';svg.append(tx)}
+ Y.forEach((q,i)=>{const x0=L+i*bw+bw*.14,w=bw*.72,base=CAPG[2025],add=CAPG[q]-base,sel=q==yr;
+  const g=el('g',{style:'cursor:pointer'});g.addEventListener('click',()=>{ys.value=q;upd()});
+  g.append(el('rect',{x:x0,y:yy(base),width:w,height:yy(0)-yy(base),fill:sel?'#3a4558':'#252d3b',rx:2}));
+  if(add>0)g.append(el('rect',{x:x0,y:yy(CAPG[q]),width:w,height:yy(base)-yy(CAPG[q]),fill:sel?'#8cc8ff':'#4f7fb8',rx:2}));
+  if(tfv(q)>0)g.append(el('rect',{x:x0,y:yy(CAPG[q]+tfv(q)),width:w,height:yy(CAPG[q])-yy(CAPG[q]+tfv(q)),fill:'#ff3d4d',rx:2}));
+  const tot=CAPG[q]+tfv(q);const lt=el('text',{x:x0+w/2,y:yy(tot)-7,fill:sel?'#fff':'#c6ccd5','font-size':12.5,'font-weight':600,'text-anchor':'middle'});lt.textContent=tot.toFixed(1);g.append(lt);
+  const xl=el('text',{x:x0+w/2,y:H-12,fill:sel?'#ff3d4d':'#8c95a3','font-size':12.5,'font-weight':sel?700:400,'text-anchor':'middle'});xl.textContent=q+(q>2029?'*':'');g.append(xl);
+  const n=FABS.filter(f=>Math.floor(f[1])==q).length+GF.filter(f=>Math.floor(f[1])==q).length;if(n){const c=el('circle',{cx:x0+w/2,cy:yy(tot)-26,r:9,fill:sel?'#ff3d4d':'#1a2230',stroke:'#ff3d4d'});const ct=el('text',{x:x0+w/2,y:yy(tot)-22,fill:'#fff','font-size':11,'font-weight':700,'text-anchor':'middle'});ct.textContent=n;g.append(c,ct)}
+  svg.append(g)});
+ const lg=[['#252d3b','2025 installed base'],['#4f7fb8','added since 2025'],...(tfo?[['#ff3d4d','Terafab ramp (illustrative)']]:[])];lg.forEach(([c,t],i)=>{svg.append(el('rect',{x:L+i*190,y:4,width:12,height:12,fill:c,rx:2}));const tx=el('text',{x:L+i*190+18,y:14,fill:'#c6ccd5','font-size':12.5});tx.textContent=t;svg.append(tx)});
+ const us=FABS.filter(f=>Math.floor(f[1])==yr).map(f=>f[0]),gl=GF.filter(f=>Math.floor(f[1])==yr).map(f=>f[0]);
+ document.getElementById('gfl').innerHTML=`<b>${yr}: ${CAPG[yr].toFixed(1)}M wafers a month${tfv(yr)?' + '+tfv(yr).toFixed(2)+'M Terafab':''}</b> (${yr>2025?'+'+(CAPG[yr]-CAPG[yr-1]).toFixed(2)+'M vs '+(yr-1):'base year'}). `+(us.length||gl.length?`Switching on: ${[...us.map(x=>x+' (US)'),...gl].join(' · ')}.`:'No named fabs from this page switch on this year.')+(yr>2029?' *extrapolated':'')}
+const upd=()=>{const y=+ys.value;document.getElementById('dy').textContent=y;wafer(y);fabs(y);gcap(y)};
+ys.addEventListener('input',upd);tf.addEventListener('change',upd);new ResizeObserver(upd).observe(document.getElementById('wc'));new ResizeObserver(upd).observe(document.getElementById('gcap'));upd();
+}
+</script>
+<style>
+.gap{padding-block:48px 24px}.gap h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}.gap>p{color:#c6ccd5;max-width:70ch}
+.gl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.gc{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;background:#0c111a;border:1px solid var(--line);border-radius:8px;padding:18px}
+.gimg{float:right;width:min(280px,38%);margin:0 0 10px 16px;position:relative}.gimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.gimg figcaption{font-size:11.5px;color:var(--mute);margin-top:4px}@media(max-width:600px){.gimg{float:none;width:100%;margin:0 0 10px}}
+.gn{font-size:40px;font-weight:800;color:var(--red);line-height:1}
+.gc h3{margin:0 0 6px;font-size:21px}.gc h3 span{font-weight:400;color:var(--mute);font-size:15px;margin-left:8px}
+.gc p{margin:0 0 10px;color:#d6dbe3}.gc dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.gc dt{color:var(--mute)}.gc dd.rp{color:#ffd0d4}.gc dd{margin:0}.gc dd.b{color:#fff;font-weight:600}
+@media(max-width:600px){.gc{grid-template-columns:minmax(0,1fr)}.gc dl{grid-template-columns:minmax(0,1fr)}}
+.after{padding-block:24px 8px}.after h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.al{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.al div{border-top:3px solid var(--red);padding-top:8px}.al b{display:block;font-size:17px}.al span{color:var(--mute);font-size:14.5px}
+</style>
+<section class="w gap" id="gap-chase">
+<h2>The gap chase: every fix creates the next shortage</h2>
+<p>Each new fab moves the bottleneck one step upstream or downstream. This is my read of how the gaps stack up, from wafers to minerals. Facts come from the sources below. The ordering and the Terafab staffing figure are my analysis.</p>
+<ol class="gl"><li class="gc"><div class="gn">1</div><div><figure class="gimg"><img alt="" loading="lazy" src="img/wafer.jpg"><figcaption>AI illustration (Grok), not a real site</figcaption></figure><h3>Wafers <span>2027–28</span></h3><p>300mm wafer makers are sold out. UBS sees demand growing 11–14% a year; industry capacity grows from about 10.7M to 11.7M wafers a month by 2028. Terafab’s 1M-a-month goal is roughly that whole addition.</p><dl><dt>Producers</dt><dd>Shin-Etsu (~28% of 300mm), SUMCO (~23%), GlobalWafers, Siltronic, SK Siltron</dd><dt>Announced ramp-ups</dt><dd class="rp">GlobalWafers: Sherman, TX phase 2 in design, phases 3–4 planned; Micron $500M financing plus a 10-year supply deal. Shin-Etsu: expanding existing plants. SUMCO: adding capacity through 2027 at Imari and Omura, but it shelved its Saga greenfield and is ending Miyazaki wafer output. New Chinese capacity is coming online.</dd><dt>Fix</dt><dd>GlobalWafers Sherman phases 2–6 (site designed for six; one running), backed by Micron’s $500M and a 10-year supply deal. Shin-Etsu and SUMCO expand existing plants.</dd><dt>What gets built</dt><dd class="b">Crystal-pulling and wafer plants</dd><dt>Next gap</dt><dd>More wafers need more polysilicon and crucible quartz →</dd></dl></div></li><li class="gc"><div class="gn">2</div><div><figure class="gimg"><img alt="" loading="lazy" src="img/poly.jpg"><figcaption>AI illustration (Grok), not a real site</figcaption></figure><h3>Polysilicon & quartz <span>2028–29</span></h3><p>Hemlock, MI is the only US maker of semiconductor-grade polysilicon; its new CHIPS-funded plant produces from 2028. Crucible-grade quartz in volume comes almost only from Spruce Pine, NC.</p><dl><dt>Producers</dt><dd>Polysilicon: Hemlock Semiconductor (only US maker) and Wacker (Germany), two of the five major makers. Quartz: Sibelco and The Quartz Corp (Spruce Pine), Russian Quartz (small volumes)</dd><dt>Announced ramp-ups</dt><dd class="rp">Hemlock: $600M+ Michigan expansion, site work since March 2026, $325M CHIPS award, production from 2028. Jiangsu Pacific Quartz (China) now supplies Lam Research and Tokyo Electron, but not yet crucible-grade.</dd><dt>Fix</dt><dd>Hemlock expansion ($325M CHIPS award); new quartz suppliers qualifying slowly.</dd><dt>What gets built</dt><dd class="b">Polysilicon and quartz processing plants</dd><dt>Next gap</dt><dd>Fabs that have silicon still need gases →</dd></dl></div></li><li class="gc"><div class="gn">3</div><div><figure class="gimg"><img alt="" loading="lazy" src="img/gas.jpg"><figcaption>AI illustration (Grok), not a real site</figcaption></figure><h3>Helium <span>Now to ~2031</span></h3><p>Strikes on Qatar’s Ras Laffan in 2026 took roughly a third of world helium offline. Korea relied on Qatar for 65–70%. Repairs may take years.</p><dl><dt>Producers</dt><dd>QatarEnergy (Ras Laffan, about 30% of world supply), then the US, Russia and Algeria; industrial-gas majors distribute it</dd><dt>Announced ramp-ups</dt><dd class="rp">Qatar’s recovery could take about five years. No new helium source big enough to replace it has been announced. Chipmakers are relying on recapture and recycling, plus re-routed supply.</dd><dt>Fix</dt><dd>Recapture and recycling inside fabs; shifting supply to other producers.</dd><dt>What gets built</dt><dd class="b">Helium recovery and air-separation plants at each fab</dd><dt>Next gap</dt><dd>Materials don’t matter without tools →</dd></dl></div></li><li class="gc"><div class="gn">4</div><div><h3>EUV scanners <span>2027–29</span></h3><p>ASML expects about 65 low-NA EUV shipments in 2026 and is nearly sold out for 2027, with substantial 2028 orders.</p><dl><dt>Producers</dt><dd>ASML, the sole EUV maker (Zeiss optics and Trumpf light-source lasers are its key suppliers)</dd><dt>Announced ramp-ups</dt><dd class="rp">ASML: +30% low-NA EUV and immersion capacity for 2027, studying another +30% for 2028, and cutting the build cycle from 22 to 15–16 weeks. High-NA moved into production in Q3 2026.</dd><dt>Fix</dt><dd>+30% capacity for 2027, studying +30% for 2028; build cycle cut from 22 to 15–16 weeks.</dd><dt>What gets built</dt><dd class="b">Mostly in the Netherlands. The one gap the US can’t build.</dd><dt>Next gap</dt><dd>Tools need power →</dd></dl></div></li><li class="gc"><div class="gn">5</div><div><figure class="gimg"><img alt="" loading="lazy" src="img/power.jpg"><figcaption>AI illustration (Grok), not a real site</figcaption></figure><h3>Power <span>2027–30</span></h3><p>A megafab needs huge, steady power around the clock. Terafab will be off-grid on its own gas plants and batteries. Texas has charted 70+ GW of bring-your-own-power data centers.</p><dl><dt>Producers</dt><dd>Self-built power: SpaceX/Tesla (Terafab gas plants and battery arrays), SB Energy (SoftBank, 1.2 GW Stargate site in Milam County, TX), xAI (1.2 GW permanent plant). Utilities and transmission builders for grid sites</dd><dt>Announced ramp-ups</dt><dd class="rp">Terafab: on-site gas plus very large battery arrays, no grid draw. Micron: approved 345 kV underground line to its Clay, NY campus. Texas: 70+ GW of bring-your-own-power data centers charted.</dd><dt>Fix</dt><dd>On-site generation, batteries, new transmission (e.g., the 345 kV line to Micron’s Clay, NY site).</dd><dt>What gets built</dt><dd class="b">Gigawatt gas plants, battery yards, substations, transmission</dd><dt>Next gap</dt><dd>Plants need people →</dd></dl></div></li><li class="gc"><div class="gn">6</div><div><h3>People <span>2028–32</span></h3><p>SEMI: up to 157,000 US chip workers short by 2030. A leading-edge fab of 20–45k wafers a month employs about 2,000–2,500 engineers and technicians (McKinsey). At 1M a month, Terafab implies 50,000+ (rough arithmetic).</p><dl><dt>Producers</dt><dd>Arizona: Maricopa Community Colleges, plus Intel and TSMC training partnerships (4,000–6,000 technicians); Samsung with UT Austin and Texas A&amp;M</dd><dt>Announced ramp-ups</dt><dd class="rp">Terafab is reportedly offering about $200k to pull chip engineers from TSMC and Samsung in Texas. Samsung has extended its research partnerships with UT Austin and Texas A&amp;M.</dd><dt>Fix</dt><dd>Community-college pipelines, apprenticeships, automation, immigration.</dd><dt>What gets built</dt><dd class="b">Training centers, housing, automation</dd><dt>Next gap</dt><dd>Finished wafers still need packaging →</dd></dl></div></li><li class="gc"><div class="gn">7</div><div><figure class="gimg"><img alt="" loading="lazy" src="img/packaging.jpg"><figcaption>AI illustration (Grok), not a real site</figcaption></figure><h3>Packaging <span>2027 onward</span></h3><p>TSMC’s CoWoS/SoIC capacity grows 20–25% a year and is still short. ABF substrate lead times run 48–56 weeks, against 12 normally.</p><dl><dt>Producers</dt><dd>TSMC (CoWoS, SoIC), Amkor, Powertech (PiFO glass-panel alternative), Samsung (I-CubeS), Intel (EMIB). Substrates: Samsung Electro-Mechanics among others</dd><dt>Announced ramp-ups</dt><dd class="rp">TSMC: CoWoS capacity +60% by 2027 and an Arizona packaging plant by end-2027. Amkor: about $2.5B capex in 2026. Tesla and Nvidia: about $2.8B into Samsung Electro-Mechanics substrate lines. Powertech: 2026–27 capacity largely sold out.</dd><dt>Fix</dt><dd>TSMC packaging in Arizona by end-2027; Amkor capex ~$2.5B in 2026; Terafab packages in-house; glass and panel substrates.</dd><dt>What gets built</dt><dd class="b">Advanced packaging and substrate plants</dd><dt>Next gap</dt><dd>Under it all: the minerals clock →</dd></dl></div></li><li class="gc"><div class="gn">8</div><div><h3>Minerals <span>Jan 27, 2027</span></h3><p>China refines about 99% of the world’s gallium. Its US export ban is paused, not lifted, until January 27, 2027.</p><dl><dt>Producers</dt><dd>China (about 99% of refined gallium, about 60% of refined germanium); Neo Performance Materials recycles gallium in Ontario</dd><dt>Announced ramp-ups</dt><dd class="rp">No large non-China primary gallium plant has been announced. G7 alumina and zinc refineries are the proposed path (Payne Institute). Recycling from fab scrap is growing.</dd><dt>Fix</dt><dd>By-product gallium and germanium recovery at allied alumina and zinc refineries.</dd><dt>What gets built</dt><dd class="b">Recovery circuits at refineries</dd><dt>Next gap</dt><dd>The loop restarts at the next demand wave →</dd></dl></div></li></ol>
+</section>
+<section class="w after">
+<h2>After Terafab, the next megaprojects are the things fabs eat</h2>
+<div class="al">
+<div><b>Wafer campuses</b><span>Sherman, TX has four-plus phases still to build</span></div>
+<div><b>Polysilicon and quartz</b><span>Hemlock, MI (2028); Spruce Pine processing</span></div>
+<div><b>Gigawatt power plants</b><span>Off-grid gas and batteries beside each megafab</span></div>
+<div><b>Gas recovery plants</b><span>Helium recapture and air separation at every fab</span></div>
+<div><b>Packaging and substrates</b><span>TSMC Arizona by end-2027, plus substrate lines</span></div>
+<div><b>Terafab phases 2–4</b><span>Filed with Texas at up to $119B in total</span></div>
+<div><b>Training centers and housing</b><span>Tens of thousands of new technicians</span></div>
+<div><b>Proposed AI campuses</b><span>SoftBank’s 10 GW Ohio site; Crystal Land, Arizona ($1T, proposed)</span></div>
+</div></section>
+<section class="w src">
+<p class="credit">Produced by Bryan Cook · December 2026</p>
+<details open><summary>Sources and caveats</summary>
+<p>Regional capacity shares: SEMI 300mm Fab Outlook to 2026 (a 2023 projection). Equipment spending: SEMI 300mm Fab Outlook, Q3 2026. Japan’s wafer share: trade.gov citing Brookings. EUV photoresist: QYResearch via Digital Today. Quartz: Tom’s Hardware. Gallium: USGS Mineral Commodity Summaries (China ~99% of primary gallium). US wafer plants: Commerce/NIST CHIPS awards and Reuters (GlobalWafers Sherman and St. Peters), The Columbian (Shin-Etsu’s SEH America, Vancouver, WA, makes 300mm wafers), Siltronic (Portland, OR, 200mm). Leading-edge capacity panel: named full-ramp capacity from TrendForce/Tom’s Hardware (TSMC Arizona ~20k wafers/month per module, Intel Fab 52 ~40k), TrendForce/Tom’s Hardware (Samsung Taylor ~50k target); fabs without a disclosed figure are listed, not counted. Korea helium: Korea International Trade Association via Tom’s Hardware and TrendForce (64.7% from Qatar in 2025). ASML guidance converted at about $1.085 per euro (Dec 2026). Terafab campus image: rendering released by SpaceX. The December 2024 gallium/germanium ban: S&amp;P Global. Terafab: Austin American-Statesman, Fortune, Texas Governor’s office, The Next Web (Intel partnership), Yahoo Finance (late-2028 target). The 1M wafer-starts goal comes from secondary coverage and is a long-term ambition, not a schedule. GlobalFoundries: company release and Q3 2026 6-K. Intel: CNBC, Tom’s Hardware, Axios. TSMC: company Q3 2026 call as reported. Samsung: Korea Times, TechPowerUp. Micron: Tom’s Hardware, TrendForce. Pillar heights show regional share, not individual fab output. Fab-level wafer counts are mostly undisclosed, so new fabs appear as markers, not volumes. Wafers: Heise, UBS via Tech Insider, The Elec, Tom’s Hardware (Sherman, Micron deal). Polysilicon: NIST/Commerce, Industrial Info. Helium: Fortune/AP, Tom’s Hardware, Caixin. EUV: ASML Q2 2026 call, The Next Web. Power: Data Center Knowledge, TechCrunch. Labor: SEMI Foundation via TechRadar, McKinsey. Packaging: TechInsights, TrendForce, Maeil (SEMCO). Producers and ramp-ups: company releases and filings via The Elec, Heise, Industrial Info, Tom’s Hardware, ASML Q2 2026 call, TechCrunch, DCD, Yahoo Finance, Mining.com. Zeiss/Trumpf, Wacker, Russia/Algeria helium: general industry knowledge. Gallium: S&amp;P Global (pause to Jan 27, 2027). Terafab phases: Data Center Knowledge, Jalopnik. Capacity charts: supply from The Elec (10.69M → 11.7M wafers/month by 2028); need derived from UBS growth (+11%, +14%, +13%) anchored to UBS’s 99% 2028 utilization; after 2028, my assumptions of +3%/yr supply and +10%/yr need. Workforce: NNME (189k needed vs 62k supplied by 2030). HBM demand: Morgan Stanley via industry commentary. US fab count uses the schedule above. SoftBank Ohio and Crystal Land are proposals. Site and plant imagery: AI illustrations generated with Grok Imagine; they are not photos of the named sites. Dates move often; this reflects reporting through December 2026.</p>
+</details></section>
+
+<script>{const FAB=[["TSMC Arizona Fab 1","N4 · since late 2024",33.76,-112.15,2021,2024.9,1],["TSMC Arizona Fab 2","3nm · volume 3Q 2027",33.80,-112.10,2022,2027.6,1],["TSMC Arizona Fab 3","N2/A16 · end of decade",33.72,-112.20,2025.3,2029.9,0],
+["Intel Fab 52","18A · since Oct 2025",33.27,-111.88,2021.8,2025.8,1],["Intel Fab 62","18A-capable · ~2028",33.23,-111.84,2021.8,2028.2,0],["Intel D1X","Gordon Moore Park · 18A, 14A development",45.54,-122.96,2010,2013,1],["TI Sherman SM1","300mm analog · producing since Dec 2025",33.64,-96.61,2022.4,2025.95,1],["TI Sherman SM2","shell complete · date not public",33.64,-96.58,2023,null,0],["TI Lehi LFAB2","300mm analog · first output as early as 2026",40.43,-111.89,2023.4,2026.9,0],["SK hynix Indiana","HBM packaging · volume 3Q 2029",40.43,-86.92,2026.3,2029.6,0],
+["Samsung Taylor Fab 1","2nm · Tesla AI5/AI6 · 2027",30.57,-97.41,2022,2027.2,1],["Samsung Taylor Fab 2","groundbreaking Nov 2026 · 2030",30.60,-97.36,2026.85,2030.3,0],
+["Terafab research fab","Giga Texas, Austin",30.22,-97.62,2026.6,null,0],["TERAFAB","Grimes County · first chips late 2028",30.62,-96.06,2026.9,2028.9,0],
+["Micron Boise ID1","DRAM · 2H 2027",43.52,-116.15,2022.7,2027.6,1],["Micron Boise ID2","before NY Fab 1",43.50,-116.10,2026,2029.5,0],
+["Micron Clay NY Fab 1","DRAM · late 2030",43.18,-76.17,2026.05,2030.9,0],["GlobalFoundries Malta new Fab 1","Japan-funded · 2029",42.97,-73.76,2026.9,2029.5,0],["GlobalFoundries Malta new Fab 2","second $10B package · no date",42.99,-73.71,null,null,0],
+["Intel Ohio Mod 1","New Albany · 2030–31",40.09,-82.75,2022.7,2030.6,0],["Intel Ohio Mod 2","New Albany · 2032",40.11,-82.70,2022.7,2032.3,0]];const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+// ---------- gantt ----------
+const Y0=2021,Y1=2033,px=v=>((v-Y0)/(Y1-Y0)*100);
+document.getElementById('ax').innerHTML=[2022,2024,2026,2028,2030,2032].map(y=>`<span style="left:${px(y)}%">${y}</span>`).join('');
+const NOW=2026.95;
+document.getElementById('gantt').innerHTML=FAB.filter(f=>f[0]!=="Intel D1X").map(f=>{const s=f[4],o=f[5];const bd=s!=null?`<div class="bd" style="left:${px(s)}%;width:${px(o??Math.max(NOW,s)+.6)-px(s)}%"></div>`:'';const dot=o!=null?`<div class="op${f[6]&&o<=2027.7?'':' f'}" style="left:${px(o)}%"></div>`:`<span class="tbd" style="left:${px(s!=null?s+.8:NOW+.3)}%">${s==null?'funded, no date':'production date not public'}</span>`;
+ return `<div class="gr"><div class="n">${esc(f[0])}<i>${esc(f[1])}</i></div><div class="tk"><div class="now" style="left:${px(NOW)}%"></div>${bd}${dot}</div></div>`}).join('');
+}</script>
+<script src="three.min.js"></script>
+<script>
+{
+const T=200,WS=[0, 10, 14.5, 18.5, 22.5, 28, 38, 44.562, 51.125, 57.688, 64.25, 77.375, 80, 94, 106, 112, 122, 130, 138, 146, 154, 162, 170, 178, 186, 200],WR=[0, 17.31, 28.88, 38.27, 47.98, 66.2, 75.74, 93.54, 109.16, 127.15, 142.11, 154.57, 158.58, 180.13, 196.92, 209.64, 253.56, 279.48, 302.89, 327.26, 351.9, 374.11, 398.52, 422.35, 444.78, 472.41],TR=WR[WR.length-1];
+const seg=(A,B,x)=>{let i=0;while(i<A.length-2&&x>=A[i+1])i++;return B[i]+(x-A[i])/(A[i+1]-A[i])*(B[i+1]-B[i])};const storyAt=r=>seg(WR,WS,r),realAt=s=>seg(WS,WR,s);
+// ---------- data ----------
+const REG=[["China",25,31.5,120.3],["South Korea",23,37.1,127.2],["Taiwan",21,24.0,120.8],["Japan",12,35.6,137.2],["Americas",9,37,-97],["Europe & Mideast",7,50.5,9],["Southeast Asia",4,1.4,103.8]];
+const SRC={asml:["ASML · Veldhoven","every EUV scanner",51.41,5.42],jp:["Japan materials","~53% of silicon wafers · ~90% EUV resist",36.3,139.0],sp:["Spruce Pine, NC","crucible-grade quartz",35.91,-82.06],cn:["China minerals","~99% of refined gallium",34.5,108]};
+const HUB={eu:[48.17,12.83],sh:[33.64,-96.61],wa:[45.63,-122.55],tw:[24,120.8],kr:[37.1,127.2],cnf:[31.5,120.3],jpf:[35,136],az:[33.5,-112],tx:[30.6,-96.8],ny:[43,-74.5],oh:[40.1,-82.75],id:[43.5,-116.2],or:[45.5,-123]};
+// fab: name, sub, lat, lon, start(yr), online(yr), confirmed?
+const FAB=[["TSMC Arizona Fab 1","N4 · since late 2024",33.76,-112.15,2021,2024.9,1],["TSMC Arizona Fab 2","3nm · volume 3Q 2027",33.80,-112.10,2022,2027.6,1],["TSMC Arizona Fab 3","N2/A16 · end of decade",33.72,-112.20,2025.3,2029.9,0],
+["Intel Fab 52","18A · since Oct 2025",33.27,-111.88,2021.8,2025.8,1],["Intel Fab 62","18A-capable · ~2028",33.23,-111.84,2021.8,2028.2,0],["Intel D1X","Gordon Moore Park · 18A, 14A development",45.54,-122.96,2010,2013,1],["TI Sherman SM1","300mm analog · producing since Dec 2025",33.64,-96.61,2022.4,2025.95,1],["TI Sherman SM2","shell complete · date not public",33.64,-96.58,2023,null,0],["TI Lehi LFAB2","300mm analog · first output as early as 2026",40.43,-111.89,2023.4,2026.9,0],["SK hynix Indiana","HBM packaging · volume 3Q 2029",40.43,-86.92,2026.3,2029.6,0],
+["Samsung Taylor Fab 1","2nm · Tesla AI5/AI6 · 2027",30.57,-97.41,2022,2027.2,1],["Samsung Taylor Fab 2","groundbreaking Nov 2026 · 2030",30.60,-97.36,2026.85,2030.3,0],
+["Terafab research fab","Giga Texas, Austin",30.22,-97.62,2026.6,null,0],["TERAFAB","Grimes County · first chips late 2028",30.62,-96.06,2026.9,2028.9,0],
+["Micron Boise ID1","DRAM · 2H 2027",43.52,-116.15,2022.7,2027.6,1],["Micron Boise ID2","before NY Fab 1",43.50,-116.10,2026,2029.5,0],
+["Micron Clay NY Fab 1","DRAM · late 2030",43.18,-76.17,2026.05,2030.9,0],["GlobalFoundries Malta new Fab 1","Japan-funded · 2029",42.97,-73.76,2026.9,2029.5,0],["GlobalFoundries Malta new Fab 2","second $10B package · no date",42.99,-73.71,null,null,0],
+["Intel Ohio Mod 1","New Albany · 2030–31",40.09,-82.75,2022.7,2030.6,0],["Intel Ohio Mod 2","New Albany · 2032",40.11,-82.70,2022.7,2032.3,0]];
+const NOWF=[["asml","tw",11],["asml","kr",11.4],["asml","az",11.8],["asml","cnf",12.2],["jp","tw",15],["jp","kr",15.3],["jp","cnf",15.6],["jp","az",15.9],["jp","tx",16.2],["jp","ny",16.5],["sp","jpf",19],["sp","kr",19.3],["sp","tw",19.6],["sp","eu",19.9],["sp","sh",20.2],["sp","wa",20.5],["cn","jpf",23],["cn","kr",23.3],["cn","tw",23.6],["cn","az",24,1]];
+const FUTF=[["asml","tx",95],["asml","ny",95.4],["asml","oh",95.8],["asml","az",96.2],["jp","tx",97.5],["jp","az",97.8],["jp","id",98.1],["jp","ny",98.4],["sp","tx",99.5],["sp","ny",99.8],["sp","oh",100.1],["cn","tx",101.5,1]];
+const CAM=[[0,28,128,3.3],[5.8,30,124,3.4],[6.8,35.6,137,3.1],[7.6,35.6,137,3.1],[8.6,37,-97,3.3],[10.2,37,-97,3.3],[11.6,51.4,5.4,3.2],[14,51.4,5.4,2.6],[15.5,36,138,2.8],[18,36,138,2.6],[19.5,35.9,-82,2.6],[22,35.9,-82,2.4],[23.5,33,110,3.0],[27.5,33,110,3.0],
+[29,34,-112,2.0],[31,34,-112,1.9],[32,31,-97,1.9],[33.5,31,-97,1.9],[34.5,43.5,-116,1.9],[35.5,43.5,-116,1.9],[36.3,43,-75,1.9],[37,43,-75,1.9],[37.8,40.1,-82.8,1.9],
+[38.6,31.9,-97.8,1.26],[40,31.9,-97.8,1.24],[41,30.45,-95.75,1.26],[42.3,30.45,-95.75,1.24],[43.3,42.3,-72.8,1.26],[44.5,42.3,-72.8,1.24],
+[45.6,34.6,-112.5,1.26],[47,34.6,-112.5,1.24],[47.8,31.9,-97.8,1.26],[49,31.9,-97.8,1.24],[49.8,43.5,-116.1,1.26],[51,43.5,-116.1,1.24],
+[52,32.3,-110.9,1.26],[53.5,32.3,-110.9,1.24],[54.4,45.5,-122.9,1.26],[55.6,45.5,-122.9,1.24],[56.5,30.45,-95.75,1.26],[57.6,30.45,-95.75,1.24],
+[58.6,42.3,-72.8,1.26],[60,42.3,-72.8,1.24],[61,43.5,-116.1,1.26],[62.2,43.5,-116.1,1.24],[63,34.6,-112.5,1.26],[64.2,34.6,-112.5,1.24],
+[65.5,40.1,-82.8,1.26],[68.5,40.1,-82.8,1.22],[69.7,45,-77.8,1.26],[72.3,45,-77.8,1.22],[73.5,31.9,-97.8,1.26],[77,31.9,-97.8,1.22],[78,40.1,-82.8,1.26],[79.8,40.1,-82.8,1.26],
+[81,30.45,-95.75,1.3],[86,30.45,-95.75,1.3],[90,31,-97,3.0],[93,31,-97,3.0],
+[95.5,51.4,5.4,3.0],[97.5,51.4,5.4,3.0],[99,36,138,3.0],[100.5,36,138,3.0],[102,35.9,-82,2.8],[103,35.9,-82,2.8],[104.2,33,110,3.2],[105.5,33,110,3.2],[107,37,-96,3.4],[111.5,37,-96,3.4],
+[112.3,35.9,-82,2.2],[113.3,35.9,-82,2.1],[113.8,43.4,-84.2,2.3],[114.1,43.4,-84.2,2.3],[114.5,48.2,12.8,2.6],[114.8,48.2,12.8,2.6],[115.4,33,132,2.9],[116.9,33,132,2.9],[117.6,45.2,-121.5,2.2],[118.9,45.2,-121.5,2.2],[119.4,38.8,-90.6,2.2],[119.9,38.8,-90.6,2.2],[120.4,33.6,-96.6,2.2],[121.9,33.6,-96.6,2.2],
+[122.5,33.6,-96.6,2.4],[129,33.6,-96.6,2.5],[130.6,43.4,-84.2,2.3],[133.5,43.4,-84.2,2.3],[134.5,35.9,-82,2.3],[137.5,35.9,-82,2.3],
+[139,25.9,51.5,2.8],[145,25.9,51.5,2.9],[147,51.4,5.4,2.8],[153,51.4,5.4,2.9],[155,30.45,-95.75,1.6],[161,30.45,-95.75,1.8],[163,38,-97,3.2],[169,38,-96,3.3],
+[171,34.2,-112,2.0],[174.5,34.2,-112,2.0],[175.5,30.45,-95.75,1.9],[177.5,30.45,-95.75,1.9],[179,33,110,3.2],[185,33,112,3.3],[187,37,-92,3.2],[200,38,-96,3.0]];
+const FOC=[[28.5,31.5,"TSMC Arizona"],[31.5,34,"Samsung Taylor"],[34,36,"Micron Boise"],[36,37.3,"GF Malta"],[37.3,38.3,"Intel Ohio"],[38.3,40.4,"Samsung Taylor"],[40.4,42.8,"Terafab"],[42.8,44.6,"GF Malta"],[44.6,47.4,"TSMC Arizona"],[47.4,49.4,"Samsung Taylor"],[49.4,51.1,"Micron Boise"],[51.1,53.9,"Intel Chandler"],[53.9,56,"Intel Hillsboro"],[56,57.7,"Terafab"],[57.7,60.5,"GF Malta"],[60.5,62.6,"Micron Boise"],[62.6,64.25,"TSMC Arizona"],[64.25,69.1,"Intel Ohio"],[69.1,72.9,"Micron Clay"],[72.9,77.4,"Samsung Taylor"],[77.4,80,"Intel Ohio"],[80,94,"Terafab"],[153,162,"Terafab"],[170,175,"TSMC Arizona"],[175,178,"Terafab"]];
+const SCN=[[0,"Where chips are made","Today about 70% of the world’s 300mm wafer capacity sits in China, South Korea and Taiwan. Japan has 12%, the Americas about 9%. Pillar height is share of capacity."],
+[10,"Every EUV scanner on Earth comes from one town","ASML in Veldhoven, the Netherlands, is the only maker of the extreme-ultraviolet tools every leading-edge fab needs."],
+[14.5,"Japan supplies the materials","Japanese firms make about half the world’s silicon wafers and roughly 90% of EUV photoresist."],
+[18.5,"The quartz comes from North Carolina","Crucibles that grow silicon ingots need ultra-pure quartz. Large volumes come almost only from Spruce Pine."],
+[22.5,"The minerals come from China","China refines about 99% of the world’s gallium. It banned gallium and germanium exports to the US in December 2024. That ban is paused only until January 27, 2027 (red arc)."],
+[28,"Now the money is turning west","Tens of billions are going into Arizona, Texas, Idaho, New York and Ohio, backed by CHIPS Act grants and, at GlobalFoundries, Japanese funding. Hatched boxes are under construction."],
+[38,null,null],[80,"TERAFAB is a different order of magnitude","Tesla and SpaceX, with Intel as foundry partner, broke ground in Grimes County in 2026. Phase one is $16.8B. The reported long-term goal of a million wafer starts a month would exceed all 300mm capacity in the Americas today. The pillar shows that goal."],
+[94,"The chokepoints don’t move","Every new US fab still runs on scanners from Veldhoven, wafers and resists from Japan, quartz from Spruce Pine and minerals from China. The fabs move; the supply lines just get longer."],[106,"But a fab is only as good as what it eats","Most of the US build-out lands 2027–2031, with Terafab as the wildcard. Next: follow the wafers and find the gaps."],
+[112,"Where wafers come from","Spruce Pine quartz becomes crucibles. Hyper-pure polysilicon from Michigan, Germany and Japan is melted, pulled into ingots and sliced. Shin-Etsu and SUMCO hold about half of 300mm wafer capacity. In the US, Shin-Etsu makes 300mm wafers in Vancouver, WA, GlobalWafers makes SOI wafers in Missouri, and its Sherman, Texas plant (2025) is the first new US wafer plant in 20+ years."],
+[122,"Gap 1 · Wafers (2027–28)","Suppliers are sold out. UBS sees 300mm wafer demand growing 11–14% a year, while capacity grows about 3% a year (10.7M to about 11.7M wafers a month by 2028). Terafab’s 1M-a-month goal is roughly that whole addition. Fix: Sherman phases 2–6, with Micron’s $500M. Build: wafer plants."],
+[130,"Gap 2 · Polysilicon & quartz (2028–29)","Hemlock, Michigan is the only US maker of semiconductor-grade polysilicon; its new plant produces from 2028. Crucible quartz in volume comes almost only from Spruce Pine. Build: polysilicon plants and quartz processing."],
+[138,"Gap 3 · Helium (now–2031)","Strikes on Qatar’s Ras Laffan in 2026 took roughly a third of the world’s helium offline, and recovery may take years. Fabs can’t substitute it. Fix: in-fab recapture and recycling. Build: gas recovery and air-separation plants."],
+[146,"Gap 4 · EUV scanners (2027–29)","ASML expects about 65 low-NA EUV shipments in 2026 and is nearly sold out for 2027. It’s adding 30% capacity and studying 30% more for 2028. This is the one gap the US can’t build its way out of: the scanners are made in the Netherlands."],
+[154,"Gap 5 · Power (2027–30)","Terafab plans its own gas plants and large battery arrays, off the grid. Texas has charted more than 70 GW of bring-your-own-power data centers. Build: gigawatt plants, battery yards, substations, transmission."],
+[162,"Gap 6 · People (2028–32)","SEMI says the US could be short up to 157,000 chip workers by 2030. A leading-edge fab (20–45k wafers a month) needs about 2,000–2,500 engineers and technicians, so a 1M-a-month Terafab implies 50,000+ by rough arithmetic. Build: training centers, housing, automation."],
+[170,"Gap 7 · Packaging (2027 onward)","TSMC’s CoWoS/SoIC capacity grows 20–25% a year and is still short. ABF substrate lead times are 48–56 weeks, against 12 normally. Fix: TSMC packaging in Arizona by end-2027; Terafab packages in-house. Build: packaging and substrate plants."],
+[178,"Gap 8 · Minerals (Jan 27, 2027)","China refines about 99% of the world’s gallium. Its US export ban is paused only until January 27, 2027. Fix: by-product recovery at allied alumina and zinc refineries."],
+[186,"What gets built after Terafab","The things fabs eat: wafer campuses, polysilicon, gas recovery, gigawatt power, packaging and substrates, and the people to run them. Terafab itself is filed as a four-phase project worth up to $119B."]];
+const YEV=[[2026.3,"2026: construction everywhere","Samsung Taylor is running trial production for Tesla. Terafab broke ground in Austin and Grimes County. GlobalFoundries landed $21B in Japan-funded fabs for Malta, NY."],
+[2027,"2027: the first wave turns on","TSMC Arizona Fab 2 (3nm, 3Q), Samsung Taylor volume for Tesla, and Micron’s Boise ID1 DRAM fab."],
+[2028,"2028: Intel adds capacity; Terafab’s first target","Intel Fab 62 comes ready in Chandler, and Intel targets 14A volume at Hillsboro’s D1X. Terafab aims to make its first chips in Grimes County late in the year."],
+[2029,"2029: New York comes online","GlobalFoundries’ first new Malta fab and Micron’s second Boise fab. TSMC’s third Arizona fab (2nm/A16) aims for the end of the decade."],
+[2030,"2030–31: the long-delayed fabs","Intel Ohio Mod 1, five-plus years behind its original 2025 date. Micron Clay, NY Fab 1 in late 2030. Samsung Taylor Fab 2."],
+[2032,"2032: Ohio’s second fab","Intel Ohio Mod 2. The second GlobalFoundries Malta fab is funded but has no date."]];
+const yearAt=t=>t<38?2026:t<80?2026+6.4*(t-38)/42:2032.4;
+// ---------- three ----------
+const st=document.getElementById('stage'),cv=document.getElementById('gl'),LB=document.getElementById('labels');
+if(!window.THREE){document.getElementById('cap').innerHTML='<h2>3D needs a moment</h2><p>The 3D library didn’t load. Reload to try again.</p>';}
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.getElementById('cap').innerHTML='<h2>3D graphics are turned off here</h2><p>This browser blocked WebGL. Try opening the page in Chrome or Safari with hardware acceleration on. The schedule below still works.</p>';throw e}R.setPixelRatio(Math.min(2,devicePixelRatio));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.01,100);
+const V=(la,lo,r=1)=>{const p=(90-la)*Math.PI/180,q=(lo+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(q),r*Math.cos(p),r*Math.sin(p)*Math.sin(q))};
+const tc=document.createElement('canvas');tc.width=4096;tc.height=2048;const tx=tc.getContext('2d');
+tx.fillStyle='#0a1220';tx.fillRect(0,0,4096,2048);tx.strokeStyle='rgba(140,200,255,.07)';tx.lineWidth=1;
+for(let i=-180;i<=180;i+=15){const x=(i+180)/360*4096;tx.beginPath();tx.moveTo(x,0);tx.lineTo(x,2048);tx.stroke()}for(let j=-90;j<=90;j+=15){const y=(90-j)/180*2048;tx.beginPath();tx.moveTo(0,y);tx.lineTo(4096,y);tx.stroke()}
+const tex=new THREE.CanvasTexture(tc);
+const globe=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({map:tex,shininess:8,specular:0x112233}));S.add(globe);
+const atm=new THREE.Mesh(new THREE.SphereGeometry(1.06,64,48),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,uniforms:{},vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 n;void main(){float i=pow(0.72-dot(n,vec3(0,0,1.)),3.);gl_FragColor=vec4(.45,.7,1.,1.)*i;}'}));S.add(atm);
+S.add(new THREE.AmbientLight(0x8899bb,.75));const sun=new THREE.DirectionalLight(0xffffff,.65);S.add(sun);
+// stars
+{const g=new THREE.BufferGeometry(),a=[];for(let i=0;i<1500;i++){const v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();a.push(v.x*40,v.y*40,v.z*40)}g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x9fb0c8,size:.06})))}
+const up=new THREE.Vector3(0,1,0);
+function pillar(la,lo,h,col,rad){const g=new THREE.CylinderGeometry(rad,rad,1,20,1,true);g.translate(0,.5,0);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.75,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));const n=V(la,lo).normalize();m.position.copy(n);m.quaternion.setFromUnitVectors(up,n);m.scale.set(1,h,1);S.add(m);return m}
+const regs=REG.map(([n,s,la,lo])=>({n,s,la,lo,m:pillar(la,lo,s*.024,0x8cc8ff,.011),cap:pillar(la,lo,.001,0xffffff,.012)}));
+const tera=pillar(30.45,-95.75,.001,0xff3d4d,.013);
+const EXIST=[["Intel D1C/D1D","Hillsboro · process development"],["Intel D1A","Hillsboro · oldest fab on campus"],["Intel Fabs 12/22/32/42","Chandler · Ocotillo campus"],["Intel Rio Rancho","New Mexico · advanced packaging"],["Samsung Austin S2","Austin · operating"],["TI Richardson RFAB1/2","300mm analog"],["TI Lehi LFAB1","300mm analog · ramping"],["Micron Manassas","Virginia · DRAM"],["GlobalFoundries Fab 8","Malta · operating"],["GlobalFoundries Essex Junction","Vermont · 200mm"],["onsemi East Fishkill","New York · ex-GlobalFoundries"]].map(([a,b])=>[a,b,0,0,1990,2000,1]);
+const GLOB=[["TSMC Fab 20 Baoshan","Hsinchu · 2nm, ramping since late 2025",2022,2025.9,1],["TSMC Fab 22 Kaohsiung","2nm/A16 · ramping",2022,2025.9,1],["TSMC Fab 25 Taichung","1.4nm (A14) · 2H 2028",2025.85,2028.6,0],["TSMC JASM Fab 1","Kumamoto · since Dec 2024",2022,2024.95,1],["TSMC JASM Fab 2","Kumamoto · 3nm upgrade · ~2028–29",2025.8,2028.9,0],["Rapidus IIM-1","Chitose · 2nm · 2H FY2027",2023.7,2027.9,0],["ESMC Dresden","TSMC JV · ramp by end-2027",2024.6,2027.9,0],["Samsung Pyeongtaek P4","DRAM · 2026",2022,2026.6,1],["Samsung Pyeongtaek P5","DRAM/HBM · ramp 2028",2025.9,2028.3,0],["SK hynix Yongin Y1","DRAM/HBM · Feb 2027",2025.2,2027.1,0],["SK hynix Yongin Y2","cleanroom 2029",2026.6,2029.5,0],["Samsung Yongin Fab 1","target Oct 2029",2026.5,2029.8,0],["Micron Hiroshima expansion","advanced DRAM · 2H 2028",2026,2028.6,0],["Intel Fab 34","Leixlip, Ireland · Intel 4/3",2019,2023.8,1]].map(([a,b,c,d,e])=>[a,b,0,0,c,d,e]);
+const ALLF=FAB.concat(EXIST,GLOB);
+const FM=[],FMG=[];let LMT=FM;const LM=c=>{const m=new THREE.MeshLambertMaterial({color:c,transparent:true});LMT.push(m);return m};
+const mkMT=()=>({fab:LM(0xe6eaef),sub:LM(0xc7cdd5),roof:LM(0x8f99a6),stack:LM(0xb9c1cb),cub:LM(0xaab3be),ct:LM(0x6f7987),glass:LM(0x4f7fb8),pad:LM(0x3c4553),steel:LM(0xe0583a),crane:LM(0xf2c230)});const MT=mkMT();LMT=FMG;const MTG=mkMT();LMT=FM;
+const ghostM=new THREE.MeshBasicMaterial({color:0xff3d4d,transparent:true,opacity:.1,depthWrite:false});const ghostL=new THREE.LineBasicMaterial({color:0xff6b77,transparent:true,opacity:0});
+const BX=(g,w,h,d,m,x,y,z)=>{const geo=new THREE.BoxGeometry(w,h,d);geo.translate(x,y+h/2,z);g.add(new THREE.Mesh(geo,m))};
+const CY=(g,r,h,m,x,y,z)=>{const geo=new THREE.CylinderGeometry(r,r,h,8);geo.translate(x,y+h/2,z);g.add(new THREE.Mesh(geo,m))};
+function fabOp(MT){const g=new THREE.Group();BX(g,1,.26,.6,MT.fab,0,0,0);BX(g,1,.13,.17,MT.sub,0,0,.385);
+ for(let i=0;i<4;i++)for(let j=0;j<2;j++)BX(g,.13,.05,.1,MT.roof,-.36+i*.24,.26,-.12+j*.22);
+ for(let i=0;i<5;i++)CY(g,.018,.17,MT.stack,-.4+i*.2,.13,.42);
+ BX(g,.4,.18,.32,MT.cub,.76,0,-.08);for(let i=0;i<3;i++)BX(g,.1,.05,.1,MT.ct,.64+i*.12,.18,-.08);
+ BX(g,.3,.1,.18,MT.glass,-.72,0,.24);return g}
+function fabBld(MT){const g=new THREE.Group(),fr=new THREE.Group();for(let i=0;i<6;i++)for(let j=0;j<3;j++)BX(fr,.022,.26,.022,MT.steel,-.48+i*.192,0,-.28+j*.28);
+ BX(fr,1,.02,.6,MT.steel,0,.24,0);g.add(fr);const cr=new THREE.Group();BX(cr,.035,.75,.035,MT.crane,0,0,0);BX(cr,1,.03,.035,MT.crane,.38,.72,0);BX(cr,.26,.06,.06,MT.crane,-.2,.71,0);cr.position.set(.6,0,.45);g.add(cr);return {g,fr,cr}}
+const CAMP=[["TSMC Arizona",34.7,-112.6,["TSMC Arizona Fab 1","TSMC Arizona Fab 2","TSMC Arizona Fab 3"]],["Intel Chandler",32.2,-110.8,["Intel Fabs 12/22/32/42","Intel Fab 52","Intel Fab 62"]],["Intel Hillsboro",45.54,-122.96,["Intel D1X","Intel D1C/D1D","Intel D1A"]],["Samsung Taylor",31.9,-97.8,["Samsung Taylor Fab 1","Samsung Taylor Fab 2"]],["Samsung Austin",30.6,-96.9,["Samsung Austin S2"]],["Terafab research",29.3,-99.2,["Terafab research fab"]],["Terafab",30.45,-95.75,["TERAFAB"],1],["TI Sherman",34.5,-96.0,["TI Sherman SM1","TI Sherman SM2"]],["TI Richardson",33.1,-99.0,["TI Richardson RFAB1/2"]],["TI Lehi",40.43,-111.89,["TI Lehi LFAB1","TI Lehi LFAB2"]],["Intel Rio Rancho",35.24,-106.66,["Intel Rio Rancho"]],["Micron Boise",43.52,-116.15,["Micron Boise ID1","Micron Boise ID2"]],["Micron Clay",45.0,-77.8,["Micron Clay NY Fab 1"]],["GF Malta",42.2,-72.6,["GlobalFoundries Fab 8","GlobalFoundries Malta new Fab 1","GlobalFoundries Malta new Fab 2"]],["GF Essex Junction",44.6,-72.4,["GlobalFoundries Essex Junction"]],["onsemi East Fishkill",41.0,-74.4,["onsemi East Fishkill"]],["Micron Manassas",38.75,-77.47,["Micron Manassas"]],["SK hynix West Lafayette",40.43,-86.92,["SK hynix Indiana"]],["Intel Ohio",40.09,-82.75,["Intel Ohio Mod 1","Intel Ohio Mod 2"]],
+["TSMC Hsinchu",25.2,121.3,["TSMC Fab 20 Baoshan"],0,1],["TSMC Taichung",24.1,119.7,["TSMC Fab 25 Taichung"],0,1],["TSMC Kaohsiung",22.4,120.6,["TSMC Fab 22 Kaohsiung"],0,1],["TSMC JASM Kumamoto",32.88,130.8,["TSMC JASM Fab 1","TSMC JASM Fab 2"],0,1],["Rapidus Chitose",42.82,141.65,["Rapidus IIM-1"],0,1],["ESMC Dresden",51.12,13.71,["ESMC Dresden"],0,1],["Samsung Pyeongtaek",36.6,126.6,["Samsung Pyeongtaek P4","Samsung Pyeongtaek P5"],0,1],["Yongin cluster",37.8,128.1,["SK hynix Yongin Y1","SK hynix Yongin Y2","Samsung Yongin Fab 1"],0,1],["Micron Hiroshima",34.43,132.73,["Micron Hiroshima expansion"],0,1],["Intel Leixlip",53.37,-6.5,["Intel Fab 34"],0,1]];
+const FS=.019,fabs=[];
+CAMP.forEach(([nm,la,lo,names,big,gl])=>{const M_=gl?MTG:MT;const n=V(la,lo).normalize();const east=new THREE.Vector3(0,1,0).cross(n).normalize(),z=east.clone().cross(n);const cg=new THREE.Group();
+ cg.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(east,n,z));cg.position.copy(n.clone().multiplyScalar(1.0006));const sc=FS*(big?2:gl?.7:1);cg.scale.setScalar(sc);S.add(cg);
+ if(big)for(let k=1;k<4;k++){const geo=new THREE.BoxGeometry(1.9,.26,1);geo.translate((k-2)*2.1,.13,-1.3);cg.add(new THREE.Mesh(geo,ghostM));cg.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),ghostL))}
+ names.forEach((fn,i)=>{const f=ALLF.find(q=>q[0]===fn);const x=(i-(names.length-1)/2)*2.1;const sg=new THREE.Group();sg.position.x=x;cg.add(sg);
+  const pad=new THREE.Mesh(new THREE.BoxGeometry(2,.012,1.15),M_.pad);pad.position.y=.006;sg.add(pad);
+  const op=fabOp(M_);sg.add(op);const b=fabBld(M_);sg.add(b.g);cg.updateMatrixWorld(true);const lp=sg.localToWorld(new THREE.Vector3(0,.9,0));
+  fabs.push({f,op,bd:b.g,fr:b.fr,cr:b.cr,pad,lp,gl:!!gl,ex:EXIST.includes(f),camp:nm})})});
+const COL={asml:0x8cc8ff,jp:0xe8e3d6,sp:0xffb07a,cn:0xffb07a};
+function arc(a,b,t0,ban,set){const A=V(a[0],a[1]),B=V(b[0],b[1]);const d=A.distanceTo(B);const M=A.clone().add(B).multiplyScalar(.5).normalize().multiplyScalar(1+.12+d*.32);const cur=new THREE.QuadraticBezierCurve3(A,M,B);const pts=cur.getPoints(64);const geo=new THREE.BufferGeometry().setFromPoints(pts);
+ const col=ban?0xff3d4d:COL[set];const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0,blending:THREE.AdditiveBlending}));S.add(line);
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(new Array(18).fill(0),3));const pm=new THREE.Points(pg,new THREE.PointsMaterial({color:col,size:.022,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(pm);return {cur,line,pm,t0,ban}}
+const sp=k=>[SRC[k][2],SRC[k][3]];
+const nowA=NOWF.map(([s,h,t0,b])=>arc(sp(s),HUB[h],t0,b,s)),futA=FUTF.map(([s,h,t0,b])=>arc(sp(s),HUB[h],t0,b,s));
+fetch('geo.json').then(r=>r.json()).then(g=>{tx.fillStyle='#1a2536';tx.strokeStyle='#33445e';tx.lineWidth=2.4;for(const p of g.land){tx.beginPath();p.forEach(([x,y],i)=>{const X=(x+180)/360*4096,Y=(90-y)/180*2048;i?tx.lineTo(X,Y):tx.moveTo(X,Y)});tx.closePath();tx.fill();tx.stroke()}
+ tx.strokeStyle='rgba(140,200,255,.18)';tx.lineWidth=1;for(const l of g.pb){tx.beginPath();let px=null;l.forEach(([x,y],i)=>{const X=(x+180)/360*4096,Y=(90-y)/180*2048;(i&&Math.abs(x-px)<90)?tx.lineTo(X,Y):tx.moveTo(X,Y);px=x});tx.stroke()}tex.needsUpdate=true}).catch(()=>{});
+// ---------- labels ----------
+const mk=(cls,h)=>{const d=document.createElement('div');d.className='lb '+cls;d.innerHTML=h;LB.appendChild(d);return d};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+regs.forEach(r=>r.el=mk('',`<b>${esc(r.n)}</b><i>${r.s}% of 300mm capacity</i>`));
+const DST=[["az","Phoenix fabs","TSMC · Intel",14.5,28],["tx","Texas fabs","Samsung · TI · Terafab",14.5,28],["ny","New York fabs","GlobalFoundries · Micron",14.5,28],["eu","Siltronic · Germany","wafer maker",18.5,22.5],["sh","GlobalWafers · Sherman, TX","wafer maker",18.5,22.5],["wa","Shin-Etsu · Vancouver, WA","wafer maker",18.5,22.5]].map(([h,n,d,a,b])=>{const m=pillar(HUB[h][0],HUB[h][1],.012,0xffffff,.007);m.material.opacity=0;return {m,a,b,p:V(HUB[h][0],HUB[h][1],1.014),el:mk('src',`<b>${esc(n)}</b><i>${esc(d)}</i>`)}});
+const srcL=Object.values(SRC).map(s=>({p:V(s[2],s[3],1.01),el:mk('src',`<b>${esc(s[0])}</b><i>${esc(s[1])}</i>`)}));
+fabs.forEach(o=>{o.el=mk('new',`<b>${esc(o.f[0])}</b><i>${esc(o.f[1])}</i>`);o.el.style.pointerEvents='auto';o.el.addEventListener('click',e=>{e.stopPropagation();pop(o)})});
+const popEl=document.getElementById('pop'),pcEl=document.getElementById('pc');document.getElementById('px').addEventListener('click',()=>popEl.hidden=true);
+function pop(o){const f=o.f,y=yearAt(t),on=f[5]!=null&&y>=f[5],bld=f[4]!=null&&y>=f[4]&&!on;
+ const st=on?'Producing':bld?'Under construction'+(f[5]!=null?` · ${Math.round(Math.min(1,(y-f[4])/(f[5]-f[4]))*100)}% of schedule elapsed`:''):f[4]==null?'Funded · no public date':'Planned';
+ const when=f[5]==null?'not public':(o.ex?'operating':(f[6]&&f[5]<=y?'since ':'target ')+Math.floor(f[5]));const q=encodeURIComponent(o.camp+' '+f[0].replace(/\(.*?\)/g,'')+' fab construction');
+ const im=/packaging|Rio Rancho/i.test(f[0])?'packaging':on?'fab_op':'fab_build';
+ pcEl.innerHTML='<figure class="pim"><img alt="" src="img/'+im+'.jpg"><figcaption>AI illustration (Grok) of a typical '+(im==='packaging'?'packaging plant':on?'operating fab':'fab under construction')+', not a photo of this site</figcaption></figure><h3></h3><p class="cp"></p><p class="stt"></p><a class="pr" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+q+'">Construction photos ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=nws&q='+encodeURIComponent(o.camp+' '+f[0])+'">Latest news ↗</a>';
+ pcEl.querySelector('h3').textContent=f[0];pcEl.querySelector('.cp').textContent=o.camp+' · '+f[1];pcEl.querySelector('.stt').innerHTML='<b></b>';pcEl.querySelector('.stt b').textContent=st+' · production '+when+' ('+Math.floor(y)+' view)';popEl.hidden=false}
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=40;fabs.forEach(o=>{if(!o.pad.visible)return;tmp.copy(o.lp).project(C);if(tmp.z>1)return;const d=Math.hypot((tmp.x+1)/2*W-mx,(1-tmp.y)/2*H-my);if(d<bd){bd=d;best=o}});if(best)pop(best)});
+const tfPh=mk('','<b>Terafab phases 2–4</b><i>filed in Texas · up to $119B total</i>');const teraL=mk('new','<b>TERAFAB goal</b><i>1M wafer starts / month</i>');
+const WP={vw:[45.63,-122.55],mo:[38.79,-90.61],sg:[1.35,103.9],skr:[36.12,128.34],gtw:[24.78,121.0],cnw:[31.2,121.5],or:[45.5,-123],sp:[35.91,-82.06],hem:[43.41,-84.23],bg:[48.17,12.83],jw:[36.3,139.0],sh:[33.64,-96.61],tw:HUB.tw,kr:HUB.kr,az:HUB.az,tx:[30.6,-97.2],ny:HUB.ny};
+const WAFF=[["sp","jw",112.5,"sp"],["sp","sh",112.8,"sp"],["hem","jw",113.5,"jp"],["hem","sh",113.8,"jp"],["bg","jw",114.2,"jp"],["jw","tw",115.4,"asml"],["jw","kr",115.7,"asml"],["jw","az",116,"asml"],["sh","az",121.2,"asml"],["sh","tx",121.4,"asml"],["sh","ny",121.6,"asml"],["sp","vw",118.2,"sp"],["vw","or",118.6,"asml"],["vw","az",118.9,"asml"],["mo","ny",119.5,"asml"]];
+const wafA=WAFF.map(([a,b,t0,c])=>arc(WP[a],WP[b],t0,0,c));
+const WL=[["hem","Hemlock, MI","only US semiconductor-grade polysilicon"],["bg","Burghausen & Freiberg, Germany","Wacker polysilicon · Siltronic wafers"],["jw","Shin-Etsu · SUMCO, Japan","about half of world 300mm wafers"],["sh","GlobalWafers · Sherman, TX","newest US 300mm plant (2025), leading-edge"],["vw","Vancouver, WA · Portland, OR","Shin-Etsu 300mm · Siltronic 200mm"],["mo","GlobalWafers MEMC · St. Peters, MO","300mm silicon-on-insulator"],["skr","SK Siltron · Gumi, Korea","300mm wafers"],["gtw","GlobalWafers · Hsinchu, Taiwan","300mm wafers"],["sg","Siltronic · Singapore","300mm wafers"],["cnw","China wafer makers","NSIG, Eswin and others"],["sp","Spruce Pine, NC","crucible quartz"]].map(([k,n,d])=>({p:V(WP[k][0],WP[k][1],1.01),el:mk('src',`<b>${esc(n)}</b><i>${esc(d)}</i>`)}));
+const GAPS=[[122,130,33.64,-96.61,"Gap 1 · Wafers","2027–28"],[130,138,43.41,-84.23,"Gap 2 · Polysilicon","2028–29"],[130,138,35.91,-82.06,"Gap 2 · Quartz","2028–29"],[138,146,25.9,51.55,"Gap 3 · Helium","Ras Laffan, Qatar"],[146,154,51.41,5.42,"Gap 4 · EUV scanners","Veldhoven"],[154,162,30.45,-95.75,"Gap 5 · Power","off-grid gas + batteries"],[162,170,37.5,-97,"Gap 6 · People","up to 157k short by 2030"],[170,178,33.6,-112,"Gap 7 · Packaging","TSMC Arizona · end-2027"],[178,186,34.5,108,"Gap 8 · Minerals","pause ends Jan 27, 2027"]];
+const ring=(la,lo)=>{const m=new THREE.Mesh(new THREE.RingGeometry(.026,.034,48),new THREE.MeshBasicMaterial({color:0xff3d4d,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));const n=V(la,lo).normalize();m.position.copy(n.clone().multiplyScalar(1.004));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);S.add(m);return m};
+const gapO=GAPS.map(g=>({g,r1:ring(g[2],g[3]),r2:ring(g[2],g[3]),el:mk('new',`<b>${esc(g[4])}</b><i>${esc(g[5])}</i>`)}));
+const BLD=[[33.64,-96.61,"Wafer campus phases","Sherman, TX"],[43.41,-84.23,"Polysilicon plant","Hemlock, MI · 2028"],[35.91,-82.06,"Quartz processing","Spruce Pine, NC"],[30.0,-95.1,"Gas power, batteries, phases 2–4","Terafab · up to $119B filed"],[33.76,-112.15,"Advanced packaging","TSMC Arizona · end-2027"],[43.18,-76.17,"345 kV transmission","Micron Clay, NY"],[39.0,-83.0,"10 GW AI campus (proposed)","SoftBank · Ohio"],[45.54,-122.96,"Training centers and housing","every fab region"]];
+const bldO=BLD.map((b,i)=>({b,i,m:pillar(b[0],b[1],.001,0xffffff,.008),el:mk('',`<b>${esc(b[2])}</b><i>${esc(b[3])}</i>`)}));
+// ---------- clock ----------
+let t=0,r=0,playing=false,last=performance.now(),nar=false,lastCap='';
+const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const win=(t,a,b,f=1.2)=>sm((t-a)/f)*sm((b-t)/f);
+function cam(t){let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1];const k=sm((t-a[0])/(b[0]-a[0]));let dl=b[2]-a[2];if(dl>180)dl-=360;if(dl<-180)dl+=360;return [a[1]+(b[1]-a[1])*k,a[2]+dl*k,a[3]+(b[3]-a[3])*k]}
+const capEl=document.getElementById('cap'),yrEl=document.getElementById('yr');
+function caption(t,y){let c=null;for(const s of SCN)if(t>=s[0])c=s;if(c&&c[1]===null){let e=YEV[0];for(const v of YEV)if(y>=v[0])e=v;c=[0,e[1],e[2]]}return c}
+const tmp=new THREE.Vector3(),cdir=new THREE.Vector3();
+const LBQ=[];let PRI=0;function place(el,p,op,pri=PRI){tmp.copy(p).project(C);const vis=op>.02&&tmp.z<1&&p.clone().normalize().dot(cdir)>.05;if(!vis){el.style.opacity=0;el.style.pointerEvents='none';return}LBQ.push({el,x:(tmp.x+1)/2*W,y:(1-tmp.y)/2*H,op,pri,w:Math.max(60,Math.max(...[...el.children].map(c=>c.textContent.length))*7.2),h:32})}
+const OPT=[[0,1],[0,-1],[26,1],[26,-1],[-26,1],[-26,-1],[44,1],[44,-1]];function flush(){LBQ.sort((a,b)=>b.pri-a.pri);const put=[];for(const l of LBQ){let ok=null;for(const [dy,sd] of OPT){const bx=[sd>0?l.x+10:l.x-10-l.w,l.y+dy-15,l.w,l.h];if(!put.some(p=>bx[0]<p[0]+p[2]&&p[0]<bx[0]+bx[2]&&bx[1]<p[1]+p[3]&&p[1]<bx[1]+bx[3])){ok=[bx,dy,sd];break}}if(!ok){l.el.style.opacity=0;l.el.style.pointerEvents='none';continue}put.push(ok[0]);l.el.style.opacity=l.op;l.el.style.pointerEvents=l.op>.3?'auto':'none';l.el.style.left=l.x+'px';l.el.style.top=(l.y+ok[1])+'px';l.el.style.transform=ok[2]>0?'translate(10px,-50%)':'translate(calc(-100% - 10px),-50%)';l.el.style.textAlign=ok[2]>0?'left':'right'}}
+let W=1,H=1;function size(){W=st.clientWidth;H=st.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.fov=W<700?52:38;C.updateProjectionMatrix()}new ResizeObserver(size).observe(st);size();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing){r+=dt;if(r>=TR){r=TR;setPlay(false)}}t=storyAt(r);syncAudio();render();{const h=hudFor(t,yearAt(t));if(h[0]!==hk){hk=h[0];hud.innerHTML=h[1]}}requestAnimationFrame(frame)}
+function render(){
+ const y=yearAt(t);const [la,lo,d]=cam(t);const zq=Math.min(1,Math.max(0,(2.2-d)/.85));C.position.copy(V(la-24+zq*10,lo,d));C.lookAt(V(la,lo,.62+zq*.33));cdir.copy(V(la-10,lo,1)).normalize();LBQ.length=0;sun.position.copy(V(la+20,lo-30,5));
+ // regions
+ const rOp=t<30?1:t<80?0:t<92?.35:t<112?.6:.2;regs.forEach(r=>{r.m.material.opacity=.7*rOp;r.cap.material.opacity=0;const top=V(r.la,r.lo,1+r.s*.024);place(r.el,top,(t<10?1:t<28?.55:0),5)});
+ // flows
+ const fl=(a,vis)=>{const k=sm((t-a.t0)/1.5)*vis;a.line.material.opacity=k*(a.ban?.9:.55);a.pm.material.opacity=k;if(k>0){const arr=a.pm.geometry.attributes.position.array;for(let i=0;i<6;i++){const u=((t*.35+i/6)%1);const p=a.cur.getPoint(u);arr[i*3]=p.x;arr[i*3+1]=p.y;arr[i*3+2]=p.z}a.pm.geometry.attributes.position.needsUpdate=true}};
+ nowA.forEach(a=>fl(a,win(t,a.t0,30,1.5)));futA.forEach(a=>fl(a,win(t,a.t0,112,1.5)));
+ srcL.forEach(s=>place(s.el,s.p,(win(t,10,28,1)+win(t,94,112,1)),8));DST.forEach(d=>{const v=win(t,d.a,d.b,1);d.m.material.opacity=v*.9;place(d.el,d.p,v*.9,7)});
+ // fabs
+ const fOp=Math.max(win(t,27,114,1.5),win(t,153,179,1.5),win(t,186,T+5,1.5)),gOp=Math.max(win(t,-5,31,1.5),win(t,94,113,1.5),win(t,186,T+5,1.5));FM.forEach(m=>m.opacity=fOp);{const gv=Math.max(win(t,82,94,1),win(t,186,T+5,1));ghostM.opacity=fOp*gv*.14;ghostL.opacity=fOp*gv*.85;place(tfPh,V(31.8,-95.75,1.02),fOp*gv,9)}FMG.forEach(m=>m.opacity=gOp);
+ const foc=(FOC.find(q=>t>=q[0]&&t<q[1])||[])[2];
+ fabs.forEach(o=>{const f=o.f,op_=o.gl?gOp:fOp;const on=f[5]!=null&&y>=f[5],bld=f[4]!=null&&y>=f[4]&&!on;
+  o.op.visible=on&&op_>.01;o.bd.visible=bld&&op_>.01;o.pad.visible=op_>.01;
+  if(bld){const pr=f[5]!=null?Math.min(1,Math.max(.1,(y-f[4])/(f[5]-f[4]))):.2;o.fr.scale.y=pr;o.cr.rotation.y=t*.35}
+  const s=on&&y-f[5]<.35?1+.3*Math.sin((y-f[5])/.35*Math.PI):1;o.op.scale.setScalar(s);
+  const isF=foc&&o.camp===foc;let lv;if(o.gl)lv=(t<10||(t>=94&&t<112))?1:0;else lv=t>=27&&t<80?(bld||on||(f[4]==null&&f[5]==null)?1:0):(t>=80&&t<94&&f[0].startsWith('TERA')?1:0);if(isF)lv=1;
+  o.el.style.fontSize=W<700?'11px':'';PRI=isF?15:o.gl?2:o.ex?1.5:(on&&y-f[5]<1.2?7:bld?4:on?3:1);place(o.el,o.lp,lv*op_*(W<700&&!isF?0:1));
+  o.el.lastChild.textContent=f[1]+(on?'':bld?' · building':'')});
+ wafA.forEach(a=>fl(a,win(t,a.t0,124,1.5)));WL.forEach(s=>place(s.el,s.p,win(t,113,123,1),8));
+ gapO.forEach(o=>{const v=win(t,o.g[0],o.g[1],.8);const ph=(t*.9)%1;o.r1.material.opacity=v*.95;o.r1.scale.setScalar(1);o.r2.material.opacity=v*(1-ph)*.8;o.r2.scale.setScalar(1+ph*2.2);place(o.el,V(o.g[2],o.g[3],1.02),v,10)});
+ bldO.forEach(o=>{const k=sm((t-188-o.i*.9)/1.5);o.m.scale.set(1,Math.max(.001,k*.09),1);o.m.material.opacity=k*.9;place(o.el,V(o.b[0],o.b[1],1+k*.09),k*win(t,186,T+5,1),9)});
+ {const tv=win(t,84.5,91.5,.8),te=document.getElementById('tfimg');te.style.opacity=tv;if(tv>0)te.firstChild.style.transform='scale('+(1.02+(t-84.5)*.007)+')'}
+ // terafab pillar
+ const th=sm((t-81)/4)*(1e6/9.6e6*100)*.024;tera.scale.set(1,Math.max(.001,th),1);tera.material.opacity=t>80?.9:0;place(teraL,V(30.45,-95.75,1+th),win(t,84,95,1),10);
+ // americas compare
+ regs[4].m.material.opacity=t>=80&&t<94?.95:regs[4].m.material.opacity;if(t>=84&&t<94)place(regs[4].el,V(37,-97,1+9*.024),win(t,84,94,1),9);flush();
+ // HUD
+ const yi=Math.floor(y);let gN=null;GAPS.forEach((g,i)=>{if(t>=g[0]&&t<g[1])gN=g});yrEl.firstChild.textContent=t<112?Math.min(2032,yi):t<122?'Wafers':gN?gN[4].split(' · ')[0]:'Next';yrEl.lastChild.textContent=t<38?'today':t<80?'schedule':t<112?'and beyond':gN?gN[5]:t<122?'the supply chain':'after Terafab';
+ const c=caption(t,y);if(c[1]!==lastCap){lastCap=c[1];capEl.innerHTML='<h2></h2><p></p>';capEl.firstChild.textContent=c[1];capEl.lastChild.textContent=c[2];speak(c[1]+'. '+c[2])}
+ pg.style.width=(r/TR*100)+'%';
+ R.render(S,C)}
+
+// ---------- data HUD ----------
+const hud=document.getElementById('hud');let hk='';
+const IMG=(n,c)=>`<figure class="hi"><img alt="" src="img/${n}.jpg"><figcaption>AI illustration: ${c}</figcaption></figure>`;
+const TFI=`<figure class="hi"><img alt="" src="img/terafab_spacex.jpg"><figcaption>Terafab campus · rendering: SpaceX</figcaption></figure>`;
+const S_=(v,l,c)=>`<div class="st"><b class="${c||''}">${v}</b><span>${l}</span></div>`;
+const MBL=(rows,mx)=>rows.map(([l,v,c,tx])=>`<div class="mbl"><span>${l}</span><div><i class="${c||''}" style="width:${Math.max(2,v/mx*100)}%"></i><em>${tx}</em></div></div>`).join('');
+const MB=(rows,mx)=>rows.map(([l,v,c,tx])=>`<div class="mb"><span>${l}</span><i class="${c||''}" style="width:${Math.max(2,v/mx*100)}%"></i><em>${tx}</em></div>`).join('');
+const WSUP={2025:10.69,2026:11.0,2027:11.36,2028:11.73};for(let q=2029;q<=2033;q++)WSUP[q]=WSUP[q-1]*1.03;
+const WND={2028:.99*WSUP[2028]};WND[2027]=WND[2028]/1.13;WND[2026]=WND[2027]/1.14;WND[2025]=WND[2026]/1.11;for(let q=2029;q<=2033;q++)WND[q]=WND[q-1]*1.10;
+const TFR={2026:0,2027:0,2028:.01,2029:.1,2030:.35,2031:.65,2032:1,2033:1};
+const CAPH={2025:11.1/Math.pow(1.07,3)};CAPH[2026]=CAPH[2025]*1.07;CAPH[2027]=CAPH[2026]*1.08;CAPH[2028]=CAPH[2027]*1.08;CAPH[2029]=CAPH[2028]*1.08;for(let q=2030;q<=2033;q++)CAPH[q]=CAPH[q-1]*1.07;
+function cbars(yr){const W=268,H=84,Ys=[2025,2026,2027,2028,2029,2030,2031,2032],bw=W/8,mx=16.5;return `<svg viewBox="0 0 ${W} ${H}">`+Ys.map((q,i)=>{const v=CAPH[q]+(TFR[q]||0),h=(v/mx)*(H-18),hb=(CAPH[2025]/mx)*(H-18),ht=((TFR[q]||0)/mx)*(H-18),x=i*bw+bw*.15,w=bw*.7,c=q<=yr;return `<rect x="${x}" y="${H-14-hb}" width="${w}" height="${hb}" fill="${q==yr?'#3a4558':'#252d3b'}"/><rect x="${x}" y="${H-14-h+ht}" width="${w}" height="${h-hb-ht}" fill="${q==yr?'#8cc8ff':c?'#4f7fb8':'#2a3343'}"/>${ht>0&&c?`<rect x="${x}" y="${H-14-h}" width="${w}" height="${ht}" fill="#ff3d4d"/>`:''}<text x="${x+w/2}" y="${H-2}" fill="${q==yr?'#ff3d4d':'#8c95a3'}" font-size="10" text-anchor="middle">'${String(q).slice(2)}</text>`}).join('')+`<text x="0" y="10" fill="#c6ccd5" font-size="10.5">World 300mm capacity · ${CAPH[yr].toFixed(1)}M/mo</text></svg>`}
+function spark(yr,tfo){const W=268,H=84,x=q=>(q-2025)/7*W,yy=v=>H-4-(v-7)/(20-7)*(H-8);const Ys=[2025,2026,2027,2028,2029,2030,2031,2032];
+ const p=f=>Ys.map((q,i)=>(i?'L':'M')+x(q).toFixed(1)+','+yy(f(q)).toFixed(1)).join('');
+ return `<svg viewBox="0 0 ${W} ${H}"><path d="${p(q=>WSUP[q])}" fill="none" stroke="#8cc8ff" stroke-width="2"/><path d="${p(q=>WND[q])}" fill="none" stroke="#eef1f5" stroke-width="2"/>${tfo?`<path d="${p(q=>WND[q]+(TFR[q]||0))}" fill="none" stroke="#ff3d4d" stroke-width="2"/>`:''}<line x1="${x(yr)}" x2="${x(yr)}" y1="0" y2="${H}" stroke="#ff3d4d" stroke-dasharray="3 3"/><text x="2" y="12" fill="#8cc8ff" font-size="11">supply</text><text x="2" y="26" fill="#eef1f5" font-size="11">need</text>${tfo?'<text x="2" y="40" fill="#ff3d4d" font-size="11">+ Terafab</text>':''}</svg>`}
+const NODE=[["TSMC Arizona Fab 1",0,"N4",20,'#7fa7d6'],["TSMC Arizona Fab 2",1,"N3",20,'#e6b85c'],["Intel Fab 52",2,"18A",40,'#ff3d4d'],["Samsung Taylor Fab 1",2,"SF2",50,'#ff8a5c'],["TSMC Arizona Fab 3",2,"N2/A16",20,'#ffc2c7'],["Intel Fab 62",2,"18A",0],["TERAFAB",2,"14A",0],["Samsung Taylor Fab 2",2,"SF2",0],["Intel Ohio Mod 1",2,"14A",0],["Intel Ohio Mod 2",2,"14A",0]];
+function nodes(y){const W=268,on=NODE.filter(n=>{const f=FAB.find(q=>q[0]===n[0]);return f&&f[5]!=null&&y>=f[5]});const RL=["5/4nm","3nm","2nm-class"],mx=115,bx=64,bw=150;let o=`<svg viewBox="0 0 ${W} 86"><text x="0" y="10" fill="#c6ccd5" font-size="10.5">US leading-edge logic · k wafers/mo, named capacity</text>`;
+ RL.forEach((l,ri)=>{const yy=20+ri*22;let x=bx,tot=0;o+=`<text x="0" y="${yy+10}" fill="#eef1f5" font-size="10.5">${l}</text><rect x="${bx}" y="${yy}" width="${bw}" height="13" fill="#1d2430"/>`;
+  on.filter(n=>n[1]===ri&&n[3]>0).forEach(n=>{const w=n[3]/mx*bw;o+=`<rect x="${x}" y="${yy}" width="${w-1}" height="13" fill="${n[4]}"/>`+(w>26?`<text x="${x+3}" y="${yy+10}" fill="#0b0f16" font-size="9" font-weight="700">${n[2]}</text>`:'');x+=w;tot+=n[3]});
+  const nd=on.filter(n=>n[1]===ri&&n[3]===0).length;o+=`<text x="${bx+bw+6}" y="${yy+10}" fill="#eef1f5" font-size="10.5" font-weight="700">${tot?tot+'k':'—'}${nd?' +':''}</text>`});
+ const nd=on.filter(n=>n[3]===0).map(n=>n[0].replace('TERAFAB','Terafab (target 100k→1M)').replace('Samsung Taylor','Taylor'));return o.replace('viewBox="0 0 ${W} 96"','')+`</svg><div class="ls">${nd.length?'<b>Capacity not yet disclosed:</b> '+nd.join(' · '):'TSMC N4/N3 · Intel 18A · Samsung SF2'}</div>`}
+function dchart(){const W=268,H=118,L=26,B=H-14,T=16,mx=19,Ys=[2025,2026,2027,2028,2029,2030,2031,2032],bw=(W-L)/8,yy=v=>B-(v/mx)*(B-T);
+ let o=`<svg viewBox="0 0 ${W} ${H}"><text x="0" y="10" fill="#c6ccd5" font-size="10.5">300mm wafers, millions a month</text>`;
+ [5,10,15].forEach(v=>o+=`<line x1="${L}" x2="${W}" y1="${yy(v)}" y2="${yy(v)}" stroke="#2a3343"/><text x="${L-4}" y="${yy(v)+3}" fill="#8c95a3" font-size="9" text-anchor="end">${v}M</text>`);
+ o+=`<line x1="${L}" x2="${W}" y1="${B}" y2="${B}" stroke="#4a5568"/><text x="${L-4}" y="${B+3}" fill="#8c95a3" font-size="9" text-anchor="end">0</text>`;
+ Ys.forEach((q,i)=>{const x=L+i*bw+bw*.18,w=bw*.64,n=WND[q],tf=TFR[q]||0;o+=`<rect x="${x}" y="${yy(n)}" width="${w}" height="${B-yy(n)}" fill="#d9dee6"/>`+(tf?`<rect x="${x}" y="${yy(n+tf)}" width="${w}" height="${yy(n)-yy(n+tf)}" fill="#ff3d4d"/>`:'')+`<text x="${x+w/2}" y="${H-2}" fill="#8c95a3" font-size="9" text-anchor="middle">'${String(q).slice(2)}</text>`});
+ o+=`<path d="${Ys.map((q,i)=>(i?'L':'M')+(L+i*bw+bw/2).toFixed(1)+','+yy(WSUP[q]).toFixed(1)).join('')}" fill="none" stroke="#8cc8ff" stroke-width="2.5"/>`+Ys.map((q,i)=>`<circle cx="${L+i*bw+bw/2}" cy="${yy(WSUP[q])}" r="2.4" fill="#8cc8ff"/>`).join('');
+ return o+`</svg><div class="ls"><b style="color:#d9dee6">■</b> demand <b style="color:#ff3d4d">■</b> + Terafab goal <b style="color:#8cc8ff">●</b> supply capacity</div>`}
+const daysTo=()=>{const n=new Date(),d=new Date(2027,0,27);return Math.max(0,Math.ceil((d-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5))};
+function hudFor(t,y){
+ if(t<10)return['s0',`<div class="hh">Share of world 300mm capacity</div>`+MB([["China",25,'',"25%"],["South Korea",23,'',"23%"],["Taiwan",21,'',"21%"],["Japan",12,'',"12%"],["Americas",9,'wh',"9%"],["Europe/Mideast",7,'',"7%"],["SE Asia",4,'',"4%"]],25)+S_("~70%","in China, Korea and Taiwan",'u')];
+ if(t<14.5)return['s1',`<div class="hh">Lithography</div>`+S_("100%","of EUV scanners come from ASML",'r')+S_("~65","low-NA EUV systems shipping in 2026")+S_("$47–49B","ASML’s 2026 sales guidance (€43–45B)")];
+ if(t<18.5)return['s2',`<div class="hh">Japan’s share of world supply</div>`+MBL([["EUV photoresist",90,'r',"~90%"],["Resist coater/developer tools",88,'r',"~88%"],["Silicon wafers",53,'',"~53%"]],100)];
+ if(t<22.5)return['s3',`<div class="hh">Crucible quartz</div>`+S_("2","companies supply it in volume, both in Spruce Pine",'r')+S_("99.999%","purity needed (5N+ SiO₂)")];
+ if(t<28)return['s4',`<div class="hh">Gallium</div>`+S_("99%","of refined gallium comes from China",'r')+S_(daysTo()+" days","until the US export-ban pause ends (Jan 27, 2027)")];
+ if(t<38)return['s5',`<div class="hh">The money</div>`+S_("$149B","record 300mm fab equipment spend, 2026")+S_("$60B","Americas 300mm equipment, 2026–28")+S_(FAB.length-1,"named US fab projects on the schedule",'u')];
+ if(t<80){const yi=Math.min(2032,Math.floor(y));const cnt=FAB.filter(f=>f[5]!=null&&f[0]!=="Intel D1X"&&y>=f[5]).length;const bld=FAB.filter(f=>f[4]!=null&&y>=f[4]&&!(f[5]!=null&&y>=f[5])).length;
+  const sp=WSUP[yi],nd=WND[yi]+(TFR[yi]||0);
+  const nw=FAB.filter(f=>f[5]!=null&&Math.floor(f[5])===yi&&f[0]!=="Intel D1X").map(f=>f[0]);
+  return['s6'+yi,`<div class="hh">${yi} · live</div>`+S_(cnt,"new US fabs producing",'u')+S_(bld,"under construction")+S_(Math.round(nd/sp*100)+"%","world 300mm wafer utilization (need ÷ supply)",nd>sp?'r':'')+cbars(yi)+nodes(y)+(nw.length?`<div class="ls"><b>On in ${yi}:</b> ${nw.join(' · ')}</div>`:'')]}
+ if(t<94)return['s7',`<div class="hh">TERAFAB</div>`+TFI+S_("$16.8B","phase one",'r')+S_("$119B","four phases, potential (Texas filings)")+S_("1M","wafer starts a month, reported long-term goal",'r')+MB([["Terafab goal",10.4,'r',"~10%"],["All Americas",9,'wh',"9%"]],10.4)+`<div class="ls x">Share of world 300mm capacity (2026)</div>`];
+ if(t<112)return['s8',`<div class="hh">Share of world supply from one source</div>`+MBL([["EUV scanners · ASML (NL)",100,'r',"100%"],["Gallium · China",99,'r',"~99%"],["EUV photoresist · Japan",90,'r',"~90%"],["300mm wafers · Shin-Etsu + SUMCO (JP)",51,'',"~51%"],["Helium · Qatar (before 2026)",30,'',"~30%"]],100)];
+ if(t<122)return['w',`<div class="hh">Silicon wafers</div>`+IMG('wafer','crystal pullers growing ingots')+MB([["Shin-Etsu",28,'',"~28%"],["SUMCO",23,'',"~23%"]],30)+S_("3","US sites make 300mm wafers: Vancouver WA, St. Peters MO, Sherman TX",'r')+S_("2025","Sherman opens, the first new US wafer plant in 20+ years")];
+ if(t<130)return['g1',`<div class="hh">Gap 1 · Wafers</div>`+MB([["Need, 2027",14,'r',"+14%/yr"],["Supply",3,'',"~+3%/yr"]],14)+dchart()+S_("99%","utilization by 2028 (UBS)",'r')+S_("≈1M/mo","Terafab goal ≈ the industry’s whole 2025–28 addition")];
+ if(t<138)return['g2',`<div class="hh">Gap 2 · Polysilicon & quartz</div>`+IMG('poly','polysilicon plant')+S_("1","US maker of semiconductor-grade polysilicon",'r')+S_("2028","Hemlock’s new plant starts producing")+S_("$325M","CHIPS award to Hemlock")];
+ if(t<146)return['g3',`<div class="hh">Gap 3 · Helium</div>`+IMG('gas','gas and helium recovery plant')+MBL([["World helium supply from Qatar",30,'',"~30%"],["South Korea’s helium imports from Qatar (2025)",64.7,'r',"64.7%"]],100)+S_("~45 days","before stranded liquid helium boils off")+S_("~5 yrs","analysts’ estimate for Qatar to recover",'r')];
+ if(t<154)return['g4',`<div class="hh">Gap 4 · EUV scanners</div>`+MB([["2026",65,'',"~65"],["2027 plan",85,'',"~85"],["2028 study",110,'r',"~110"]],110)+S_("22 → 15 wk","ASML build cycle target")+S_("≈ sold out","for 2027",'r')];
+ if(t<162)return['g5',`<div class="hh">Gap 5 · Power</div>`+IMG('power','on-site gas plant and batteries')+S_("0 MW","grid power planned for Terafab: on-site gas plus batteries",'r')+S_("70+ GW","bring-your-own-power data centers charted in Texas")+S_("345 kV","new line to Micron’s Clay, NY site")];
+ if(t<170)return['g6',`<div class="hh">Gap 6 · People, US, 2030</div>`+MB([["Needed",189,'wh',"189k"],["Supplied",62,'',"62k"]],189)+S_("157k","possible shortfall (SEMI)",'r')+S_("~2,000–2,500","engineers and technicians per leading-edge fab")+S_("50k+","Terafab at goal (rough estimate)",'r')];
+ if(t<178)return['g7',`<div class="hh">Gap 7 · Packaging, 2026→27</div>`+IMG('packaging','advanced packaging cleanroom')+MB([["CoWoS cap.",22.5,'',"+20–25%"],["HBM demand",65,'r',"+65%"]],65)+MB([["ABF lead time",52,'r',"48–56 wk"],["Normal",12,'',"12 wk"]],56)];
+ if(t<186)return['g8',`<div class="hh">Gap 8 · Minerals</div>`+S_("99%","refined gallium from China",'r')+S_(daysTo()+" days","until the US ban pause ends",'r')+S_("Jan 27, 2027","pause expiry")];
+ return['af',`<div class="hh">After Terafab</div>`+TFI+S_("$119B","Terafab’s four phases, potential",'r')+S_("8","types of supply megaprojects, from wafers to housing")+`<div class="ls">Wafer campuses · polysilicon · quartz · gas recovery · GW power · packaging · substrates · training and housing</div>`]}
+// ---------- controls ----------
+const go=document.getElementById('go'),pb=document.getElementById('play'),sc=document.getElementById('scrub'),pg=sc.querySelector('.pg'),nb=document.getElementById('nar');
+const CH=[[0,"Today"],[10,"The supply web"],[38,"The US build-out, 2026–2032"],[80,"Terafab"],[112,"Where wafers come from"],[122,"The gap chase"],[186,"After Terafab"]];CH.map(c=>[c[0],c[1].replace('The US build-out, 2026–2032','2026→32').replace('The supply web','Supply').replace('Where wafers come from','Wafers').replace('The gap chase','Gap chase')]).forEach(([s,n])=>{const e=document.createElement('span');e.className='ch';e.style.left=(realAt(s)/TR*100)+'%';e.textContent=n;sc.appendChild(e)});
+const au=new Audio(),pl=new Audio();au.preload='auto';pl.preload='auto';let cs=-1,fz=false;
+const clip=i=>'audio/n'+String(i).padStart(2,'0')+'.mp3';const segAt=x=>{let i=0;while(i<WR.length-2&&x>=WR[i+1])i++;return i};
+au.addEventListener('loadedmetadata',()=>{try{au.currentTime=Math.max(0,r-WR[cs])}catch(_){}});
+function syncAudio(){try{if(!nar||!playing){if(!au.paused)au.pause();return}const i=segAt(r),off=r-WR[i];
+ if(i!==cs){cs=i;au.src=clip(i);au.play().catch(()=>{});if(i+1<WR.length-1)pl.src=clip(i+1);fz=false;return}
+ if((fz||Math.abs(au.currentTime-off)>.6)&&au.readyState>=2&&!au.seeking){au.currentTime=off;fz=false}
+ if(au.paused&&!au.ended&&off<au.duration-.2)au.play().catch(()=>{})}catch(_){}}
+function setPlay(p){playing=p;pb.textContent=p?'❚❚':'▶';pb.setAttribute('aria-label',p?'Pause':'Play');go.style.display='none';if(p)document.getElementById('poster').classList.add('off');fz=true;syncAudio();}
+pb.addEventListener('click',()=>{if(!playing&&r>=TR)r=0;setPlay(!playing)});
+go.addEventListener('click',()=>{nar=true;nb.setAttribute('aria-pressed','true');nb.textContent='Voice on';r=0;setPlay(true)});
+const seek=e=>{go.style.display='none';document.getElementById('poster').classList.add('off');const b=sc.getBoundingClientRect();r=Math.max(0,Math.min(TR,(e.clientX-b.left)/b.width*TR));fz=true;};
+sc.addEventListener('pointerdown',e=>{sc.setPointerCapture(e.pointerId);seek(e)});sc.addEventListener('pointermove',e=>{if(e.buttons)seek(e)});
+sc.addEventListener('keydown',e=>{if(e.key=='ArrowRight')r=Math.min(TR,r+5);if(e.key=='ArrowLeft')r=Math.max(0,r-5);fz=true});
+function speak(){}
+nb.addEventListener('click',()=>{nar=!nar;nb.setAttribute('aria-pressed',nar);nb.textContent=nar?'Voice on':'Voice off';fz=true;cs=-1;syncAudio()});
+pb.textContent='▶';
+if(location.hash==='#render'){document.documentElement.classList.add('rm');R.setPixelRatio(window.devicePixelRatio||1);size();
+ ['terafab_spacex','wafer','poly','gas','power','packaging'].forEach(n=>{const i=new Image();i.src='img/'+n+'.jpg'});
+ let capT=-9,hudT=-9;const top=document.getElementById('top').firstElementChild;
+ window.__R=rr=>{r=rr;t=storyAt(r);const oc=lastCap;render();if(lastCap!==oc)capT=r;const h=hudFor(t,yearAt(t));if(h[0]!==hk){hk=h[0];hud.innerHTML=h[1];hudT=r}
+  capEl.style.opacity=sm((r-capT)/.5);capEl.style.transform='translateY('+((1-sm((r-capT)/.5))*14)+'px)';hud.style.opacity=sm((r-hudT)/.5);
+  top.style.opacity=1-sm((r-14)/1.5);
+  {let k=-1;CH.forEach((c,i)=>{if(i&&r>=realAt(c[0]))k=i});const ce=document.getElementById('chap');if(k>0){const d=r-realAt(CH[k][0]);const o=sm(d/.6)*sm((3.2-d)/.6);ce.style.opacity=o;ce.style.transform='scale('+(1+d*.012)+')';ce.firstChild.textContent='Chapter '+(k+1);ce.lastChild.textContent=CH[k][1]}else ce.style.opacity=0}
+  return [...document.images].every(i=>i.complete)}}
+else requestAnimationFrame(frame);
+}
+</script>
+</body></html>

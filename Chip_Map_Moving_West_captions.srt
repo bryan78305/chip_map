@@ -1,0 +1,475 @@
+1
+00:00:07,000 --> 00:00:10,917
+Start with where the world's chips are made.
+
+2
+00:00:10,967 --> 00:00:17,319
+About 70% of all 300mm wafer capacity sits in just three places: China,
+
+3
+00:00:17,369 --> 00:00:19,483
+South Korea, and Taiwan.
+
+4
+00:00:19,533 --> 00:00:20,745
+Japan has 12%.
+
+5
+00:00:20,795 --> 00:00:22,549
+The entire Americas?
+
+6
+00:00:22,599 --> 00:00:23,360
+About 9%.
+
+7
+00:00:24,310 --> 00:00:26,349
+Now look at what a fab eats.
+
+8
+00:00:26,399 --> 00:00:32,244
+Every extreme-ultraviolet scanner on Earth comes from one company, in one town:
+
+9
+00:00:32,294 --> 00:00:34,930
+ASML, in Veldhoven, the Netherlands.
+
+10
+00:00:35,880 --> 00:00:38,220
+Japan supplies the materials.
+
+11
+00:00:38,270 --> 00:00:44,320
+About half the world's silicon wafers, and roughly 90% of EUV photoresist.
+
+12
+00:00:45,270 --> 00:00:48,569
+The quartz crucibles that grow silicon ingots?
+
+13
+00:00:48,619 --> 00:00:54,030
+Large volumes come almost only from one place: Spruce Pine, North Carolina.
+
+14
+00:00:54,980 --> 00:01:01,675
+And the minerals come from China, which refines about 99% of the world's gallium.
+
+15
+00:01:01,725 --> 00:01:08,253
+In December 2024, it banned gallium and germanium exports to the United States.
+
+16
+00:01:08,303 --> 00:01:12,250
+That ban is paused, but only until January 2027.
+
+17
+00:01:13,200 --> 00:01:15,439
+Now, the money is turning west.
+
+18
+00:01:15,489 --> 00:01:21,125
+Tens of billions of dollars are pouring into Arizona, Texas, Idaho, New York,
+
+19
+00:01:21,175 --> 00:01:21,790
+and Ohio.
+
+20
+00:01:22,740 --> 00:01:23,106
+2026.
+
+21
+00:01:23,156 --> 00:01:25,104
+Construction everywhere.
+
+22
+00:01:25,154 --> 00:01:29,766
+Samsung is running trial production in Taylor for Tesla.
+
+23
+00:01:29,816 --> 00:01:32,680
+Terafab has broken ground in Texas.
+
+24
+00:01:32,730 --> 00:01:39,590
+And GlobalFoundries landed $21 billion of Japanese-funded fabs for Malta, New York.
+
+25
+00:01:40,540 --> 00:01:43,013
+2027: the first wave turns on.
+
+26
+00:01:43,063 --> 00:01:48,060
+TSMC's second Arizona fab starts three-nanometer production.
+
+27
+00:01:48,110 --> 00:01:50,668
+Samsung Taylor ramps for Tesla.
+
+28
+00:01:50,718 --> 00:01:55,210
+And Micron's first new Boise fab starts making memory.
+
+29
+00:01:56,160 --> 00:01:56,555
+2028.
+
+30
+00:01:56,605 --> 00:02:00,026
+Intel's Fab 62 comes ready in Chandler.
+
+31
+00:02:00,076 --> 00:02:05,901
+In Hillsboro, Intel targets 14A volume at its D1X development fab,
+
+32
+00:02:05,951 --> 00:02:07,948
+which already runs 18A.
+
+33
+00:02:07,998 --> 00:02:13,200
+And Terafab is targeting its first chips, late in the year.
+
+34
+00:02:14,150 --> 00:02:14,523
+2029.
+
+35
+00:02:14,573 --> 00:02:19,944
+New York comes online with GlobalFoundries' first new Malta fab,
+
+36
+00:02:19,994 --> 00:02:23,417
+and Micron opens its second fab in Boise.
+
+37
+00:02:23,467 --> 00:02:28,160
+TSMC's third Arizona fab aims for the end of the decade.
+
+38
+00:02:29,110 --> 00:02:31,834
+Then come the long-delayed projects.
+
+39
+00:02:31,884 --> 00:02:35,996
+Intel's Ohio fab, five years behind its original date.
+
+40
+00:02:36,046 --> 00:02:37,923
+Micron in Clay, New York.
+
+41
+00:02:37,973 --> 00:02:40,620
+And Samsung's second fab in Taylor.
+
+42
+00:02:41,570 --> 00:02:44,630
+And in 2032, Ohio's second fab.
+
+43
+00:02:45,580 --> 00:02:50,193
+Terafab is a different order of magnitude.
+
+44
+00:02:50,243 --> 00:02:52,635
+8 billion first phase.
+
+45
+00:02:52,685 --> 00:02:59,297
+The reported long-term goal: a million wafer starts a month.
+
+46
+00:02:59,347 --> 00:03:06,180
+That's more than all the 300mm capacity in the Americas today.
+
+47
+00:03:07,130 --> 00:03:09,329
+But the chokepoints don't move.
+
+48
+00:03:09,379 --> 00:03:13,755
+Every new American fab still runs on scanners from Veldhoven,
+
+49
+00:03:13,805 --> 00:03:19,560
+wafers and resists from Japan, quartz from Spruce Pine, and minerals from China.
+
+50
+00:03:19,610 --> 00:03:20,576
+The fabs move.
+
+51
+00:03:20,626 --> 00:03:22,970
+The supply lines just get longer.
+
+52
+00:03:23,920 --> 00:03:28,027
+Most of this build-out lands between 2027 and 2031.
+
+53
+00:03:28,077 --> 00:03:29,984
+Terafab is the wildcard.
+
+54
+00:03:30,034 --> 00:03:33,489
+But a fab is only as good as what it's fed.
+
+55
+00:03:33,539 --> 00:03:35,690
+So let's follow the wafers.
+
+56
+00:03:36,640 --> 00:03:39,591
+Every chip starts as a disc of silicon.
+
+57
+00:03:39,641 --> 00:03:43,132
+Quartz from Spruce Pine becomes the crucibles.
+
+58
+00:03:43,182 --> 00:03:47,518
+Hyper-pure polysilicon, from Michigan, Germany and Japan,
+
+59
+00:03:47,568 --> 00:03:51,058
+is melted and pulled into ingots, then sliced.
+
+60
+00:03:51,108 --> 00:03:56,984
+Japan's Shin-Etsu and SUMCO hold about half the world's 300mm wafer capacity.
+
+61
+00:03:57,034 --> 00:04:02,294
+In America, Shin-Etsu has made 300mm wafers in Vancouver, Washington,
+
+62
+00:04:02,344 --> 00:04:08,220
+for nearly two decades, and GlobalWafers makes specialty silicon-on-insulator
+
+63
+00:04:08,270 --> 00:04:09,682
+wafers in Missouri.
+
+64
+00:04:09,732 --> 00:04:13,068
+In 2025, GlobalWafers opened Sherman, Texas:
+
+65
+00:04:13,118 --> 00:04:17,378
+the first new American wafer plant in over twenty years,
+
+66
+00:04:17,428 --> 00:04:19,610
+built for leading-edge chips.
+
+67
+00:04:20,560 --> 00:04:21,712
+Gap one: wafers.
+
+68
+00:04:21,762 --> 00:04:23,966
+The wafer makers are sold out.
+
+69
+00:04:24,016 --> 00:04:29,601
+Demand is forecast to grow 11–14% a year, while capacity grows about three.
+
+70
+00:04:29,651 --> 00:04:33,133
+Terafab's goal alone, a million wafers a month,
+
+71
+00:04:33,183 --> 00:04:37,866
+is roughly the entire industry's planned addition through 2028.
+
+72
+00:04:37,916 --> 00:04:41,773
+The fix is more phases in Sherman, backed by Micron.
+
+73
+00:04:41,823 --> 00:04:45,530
+What gets built: crystal-pulling and wafer plants.
+
+74
+00:04:46,480 --> 00:04:50,011
+More wafers need more of what wafers are made of.
+
+75
+00:04:50,061 --> 00:04:51,107
+That's gap two.
+
+76
+00:04:51,157 --> 00:04:56,296
+Hemlock, in Michigan, is the only American maker of semiconductor-grade
+
+77
+00:04:56,346 --> 00:04:59,658
+polysilicon, and its new plant starts in 2028.
+
+78
+00:04:59,708 --> 00:05:04,701
+Crucible quartz still comes, in volume, almost only from Spruce Pine.
+
+79
+00:05:04,751 --> 00:05:08,940
+What gets built: polysilicon plants and quartz processing.
+
+80
+00:05:09,890 --> 00:05:12,239
+Gap three was the surprise: gas.
+
+81
+00:05:12,289 --> 00:05:18,163
+In 2026, strikes on Qatar's Ras Laffan took about a third of the world's helium
+
+82
+00:05:18,213 --> 00:05:21,013
+offline, and repairs could take years.
+
+83
+00:05:21,063 --> 00:05:22,962
+Fabs can't run without it.
+
+84
+00:05:23,012 --> 00:05:27,236
+The fix is capturing and recycling helium inside the fab.
+
+85
+00:05:27,286 --> 00:05:33,310
+What gets built: gas recovery systems and air-separation plants beside every fab.
+
+86
+00:05:34,260 --> 00:05:35,870
+Gap four: the tools.
+
+87
+00:05:35,920 --> 00:05:40,851
+ASML expects to ship about 65 low-NA EUV scanners this year,
+
+88
+00:05:40,901 --> 00:05:43,673
+and it's nearly sold out for 2027.
+
+89
+00:05:43,723 --> 00:05:48,902
+It's adding 30% capacity, and studying another thirty for 2028.
+
+90
+00:05:48,952 --> 00:05:53,468
+This is the one gap America can't build its way out of.
+
+91
+00:05:53,518 --> 00:05:57,950
+The scanners come from the Netherlands, or not at all.
+
+92
+00:05:58,900 --> 00:06:00,006
+Gap five: power.
+
+93
+00:06:00,056 --> 00:06:02,534
+Terafab isn't waiting for the grid.
+
+94
+00:06:02,584 --> 00:06:08,024
+It plans its own natural gas plants and very large battery arrays, off-grid.
+
+95
+00:06:08,074 --> 00:06:14,092
+Texas alone has charted more than 70 gigawatts of bring-your-own-power data centers.
+
+96
+00:06:14,142 --> 00:06:20,160
+What gets built: gigawatt power plants, battery yards, substations and transmission.
+
+97
+00:06:21,110 --> 00:06:22,306
+Gap six: people.
+
+98
+00:06:22,356 --> 00:06:28,378
+SEMI estimates America could be short as many as 157,000 chip workers by 2030.
+
+99
+00:06:28,428 --> 00:06:33,438
+A leading-edge fab needs roughly 2,000 engineers and technicians.
+
+100
+00:06:33,488 --> 00:06:39,977
+Scale that to a million wafers a month, and Terafab alone could need 50,000 or more.
+
+101
+00:06:40,027 --> 00:06:44,570
+What gets built: training centers, housing, and automation.
+
+102
+00:06:45,520 --> 00:06:47,033
+Gap seven: packaging.
+
+103
+00:06:47,083 --> 00:06:49,937
+A finished wafer isn't a finished chip.
+
+104
+00:06:49,987 --> 00:06:55,372
+TSMC's advanced packaging is growing 20–25% a year, and it's still short.
+
+105
+00:06:55,422 --> 00:06:58,796
+Substrate lead times have stretched to a year.
+
+106
+00:06:58,846 --> 00:07:04,826
+The fix: packaging plants in Arizona, and Terafab's own packaging under one roof.
+
+107
+00:07:04,876 --> 00:07:08,400
+What gets built: packaging and substrate plants.
+
+108
+00:07:09,350 --> 00:07:11,705
+Gap eight is a clock.
+
+109
+00:07:11,755 --> 00:07:11,934
+S.
+
+110
+00:07:11,984 --> 00:07:15,599
+is paused only until January 27.
+
+111
+00:07:15,649 --> 00:07:25,218
+The fix is recovering gallium as a by-product at allied alumina and zinc refineries.
+
+112
+00:07:25,268 --> 00:07:30,830
+What gets built: recovery circuits at refineries.
+
+113
+00:07:31,780 --> 00:07:34,064
+So what gets built after Terafab?
+
+114
+00:07:34,114 --> 00:07:35,407
+Not just more fabs.
+
+115
+00:07:35,457 --> 00:07:41,206
+The next megaprojects are the things fabs eat: wafer campuses, polysilicon plants,
+
+116
+00:07:41,256 --> 00:07:46,014
+gas recovery, gigawatt power plants, packaging and substrate plants,
+
+117
+00:07:46,064 --> 00:07:49,621
+and the training centers and housing to staff them.
+
+118
+00:07:49,671 --> 00:07:54,783
+Terafab itself is filed as a four-phase project worth up to $119 billion.
+
+119
+00:07:54,833 --> 00:07:58,460
+The chip boom is becoming an industrial supply boom.
